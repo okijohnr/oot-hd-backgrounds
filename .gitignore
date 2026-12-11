@@ -1,0 +1,48 @@
+# Game ROM — never publish (Nintendo copyrighted code)
+rom/
+
+# Python environment & caches
+.venv/
+__pycache__/
+*.pyc
+
+# Model weights — open-weights, download separately (see README)
+models/
+
+# Local tooling symlink pointing outside the repo
+seedvr2_cli
+
+# Restored/original image outputs & intermediate batches — not published.
+# Regenerate with the scripts, or just use the packed .o2r in pack/.
+originals/
+originals_named/
+final_fixed/
+final_fixed_cherry/
+final_fixed_hybrid/
+final_vr/
+restored_fixed/
+batch_in_fixed/
+batch_out_fixed/
+batch_in_vr_506/
+batch_in_vr_570/
+batch_out_vr_506/
+batch_out_vr_570/
+vr_originals/
+vr_pair_inputs/
+vr_strips/
+samples/
+samples_qwen/
+samples_seedvr2/
+reloaded_samples/
+bench_in_fixed/
+bench_in_vr/
+bench_out_fixed/
+bench_out_vr/
+comparisons/
+fixed13_preview.jpg
+fixed16_preview.jpg
+originals_contact_sheet.jpg
+vr_strips_sheet.jpg
+
+# Mod packs — distributed via GitHub Releases, not kept in git
+pack/*.o2r

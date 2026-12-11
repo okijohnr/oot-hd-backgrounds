@@ -1,0 +1,317 @@
+[
+  {
+    "flat_name": "alley_shop_scene__alley_shop_room_0Background_001430.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/alley_shop_scene/alley_shop_room_0Background_001430.png",
+    "soh_rel": "scenes/shared/alley_shop_scene/alley_shop_room_0Background_001430",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "drag_scene__drag_room_0Background_006660.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/drag_scene/drag_room_0Background_006660.png",
+    "soh_rel": "scenes/shared/drag_scene/drag_room_0Background_006660",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "enrui_scene__enrui_room_0Background_000360.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/enrui_scene/enrui_room_0Background_000360.png",
+    "soh_rel": "scenes/shared/enrui_scene/enrui_room_0Background_000360",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "entra_n_scene__entra_n_room_0Background_000370.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/entra_n_scene/entra_n_room_0Background_000370.png",
+    "soh_rel": "scenes/shared/entra_n_scene/entra_n_room_0Background_000370",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "entra_scene__entra_room_0Background_000370.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/entra_scene/entra_room_0Background_000370.png",
+    "soh_rel": "scenes/shared/entra_scene/entra_room_0Background_000370",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "face_shop_scene__face_shop_room_0Background_008E40.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/face_shop_scene/face_shop_room_0Background_008E40.png",
+    "soh_rel": "scenes/shared/face_shop_scene/face_shop_room_0Background_008E40",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "golon_scene__golon_room_0Background_0009D0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/golon_scene/golon_room_0Background_0009D0.png",
+    "soh_rel": "scenes/shared/golon_scene/golon_room_0Background_0009D0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "hut_scene__hut_room_0Background_003DA0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/hut_scene/hut_room_0Background_003DA0.png",
+    "soh_rel": "scenes/shared/hut_scene/hut_room_0Background_003DA0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "impa_scene__impa_room_0Background_0017A0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/impa_scene/impa_room_0Background_0017A0.png",
+    "soh_rel": "scenes/shared/impa_scene/impa_room_0Background_0017A0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "kakariko3_scene__kakariko3_room_0Background_004D80.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kakariko3_scene/kakariko3_room_0Background_004D80.png",
+    "soh_rel": "scenes/shared/kakariko3_scene/kakariko3_room_0Background_004D80",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "kakariko_scene__kakariko_room_0Background_0057C0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kakariko_scene/kakariko_room_0Background_0057C0.png",
+    "soh_rel": "scenes/shared/kakariko_scene/kakariko_room_0Background_0057C0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "kokiri_home3_scene__kokiri_home3_room_0Background_0020C0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kokiri_home3_scene/kokiri_home3_room_0Background_0020C0.png",
+    "soh_rel": "scenes/shared/kokiri_home3_scene/kokiri_home3_room_0Background_0020C0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "kokiri_home4_scene__kokiri_home4_room_0Background_0000F0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kokiri_home4_scene/kokiri_home4_room_0Background_0000F0.png",
+    "soh_rel": "scenes/shared/kokiri_home4_scene/kokiri_home4_room_0Background_0000F0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "kokiri_home5_scene__kokiri_home5_room_0Background_0000E0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kokiri_home5_scene/kokiri_home5_room_0Background_0000E0.png",
+    "soh_rel": "scenes/shared/kokiri_home5_scene/kokiri_home5_room_0Background_0000E0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "kokiri_home_scene__kokiri_home_room_0Background_006430.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kokiri_home_scene/kokiri_home_room_0Background_006430.png",
+    "soh_rel": "scenes/shared/kokiri_home_scene/kokiri_home_room_0Background_006430",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "kokiri_shop_scene__kokiri_shop_room_0Background_00B490.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kokiri_shop_scene/kokiri_shop_room_0Background_00B490.png",
+    "soh_rel": "scenes/shared/kokiri_shop_scene/kokiri_shop_room_0Background_00B490",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "labo_scene__labo_room_0Background_006EF0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/labo_scene/labo_room_0Background_006EF0.png",
+    "soh_rel": "scenes/shared/labo_scene/labo_room_0Background_006EF0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "link_home_scene__link_home_room_0Background_002480.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/link_home_scene/link_home_room_0Background_002480.png",
+    "soh_rel": "scenes/shared/link_home_scene/link_home_room_0Background_002480",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "malon_stable_scene__malon_stable_room_0Background_008A50.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/malon_stable_scene/malon_stable_room_0Background_008A50.png",
+    "soh_rel": "scenes/shared/malon_stable_scene/malon_stable_room_0Background_008A50",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "market_alley_n_scene__market_alley_n_room_0Background_000110.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_000110.png",
+    "soh_rel": "scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_000110",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "market_alley_n_scene__market_alley_n_room_0Background_025910.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_025910.png",
+    "soh_rel": "scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_025910",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "market_alley_n_scene__market_alley_n_room_0Background_04B110.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_04B110.png",
+    "soh_rel": "scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_04B110",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "market_alley_scene__market_alley_room_0Background_000120.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/market_alley_scene/market_alley_room_0Background_000120.png",
+    "soh_rel": "scenes/shared/market_alley_scene/market_alley_room_0Background_000120",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "market_alley_scene__market_alley_room_0Background_025920.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/market_alley_scene/market_alley_room_0Background_025920.png",
+    "soh_rel": "scenes/shared/market_alley_scene/market_alley_room_0Background_025920",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "market_alley_scene__market_alley_room_0Background_04B120.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/market_alley_scene/market_alley_room_0Background_04B120.png",
+    "soh_rel": "scenes/shared/market_alley_scene/market_alley_room_0Background_04B120",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "night_shop_scene__night_shop_room_0Background_003160.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/night_shop_scene/night_shop_room_0Background_003160.png",
+    "soh_rel": "scenes/shared/night_shop_scene/night_shop_room_0Background_003160",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "shop1_scene__shop1_room_0Background_003FB0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shop1_scene/shop1_room_0Background_003FB0.png",
+    "soh_rel": "scenes/shared/shop1_scene/shop1_room_0Background_003FB0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "shrine_n_scene__shrine_n_room_0Background_007B10.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shrine_n_scene/shrine_n_room_0Background_007B10.png",
+    "soh_rel": "scenes/shared/shrine_n_scene/shrine_n_room_0Background_007B10",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "shrine_n_scene__shrine_n_room_0Background_02D310.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shrine_n_scene/shrine_n_room_0Background_02D310.png",
+    "soh_rel": "scenes/shared/shrine_n_scene/shrine_n_room_0Background_02D310",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "shrine_r_scene__shrine_r_room_0Background_007AF0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shrine_r_scene/shrine_r_room_0Background_007AF0.png",
+    "soh_rel": "scenes/shared/shrine_r_scene/shrine_r_room_0Background_007AF0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "shrine_r_scene__shrine_r_room_0Background_02D2F0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shrine_r_scene/shrine_r_room_0Background_02D2F0.png",
+    "soh_rel": "scenes/shared/shrine_r_scene/shrine_r_room_0Background_02D2F0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "shrine_scene__shrine_room_0Background_007AF0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shrine_scene/shrine_room_0Background_007AF0.png",
+    "soh_rel": "scenes/shared/shrine_scene/shrine_room_0Background_007AF0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "shrine_scene__shrine_room_0Background_02D2F0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shrine_scene/shrine_room_0Background_02D2F0.png",
+    "soh_rel": "scenes/shared/shrine_scene/shrine_room_0Background_02D2F0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "tent_scene__tent_room_0Background_00DEA0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/tent_scene/tent_room_0Background_00DEA0.png",
+    "soh_rel": "scenes/shared/tent_scene/tent_room_0Background_00DEA0",
+    "size": [
+      320,
+      240
+    ]
+  },
+  {
+    "flat_name": "zoora_scene__zoora_room_0Background_0009E0.png",
+    "orig_path": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/zoora_scene/zoora_room_0Background_0009E0.png",
+    "soh_rel": "scenes/shared/zoora_scene/zoora_room_0Background_0009E0",
+    "size": [
+      320,
+      240
+    ]
+  }
+]

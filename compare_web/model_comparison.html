@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OoT HD Backgrounds — Nano Banana vs Local Models</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .panel {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 560px) {
+    .controls-grid { grid-template-columns: 1fr; }
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .control-group.full { grid-column: 1 / -1; }
+  label.field-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground);
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--foreground);
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    outline: none;
+    cursor: pointer;
+  }
+  select:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 25%, transparent);
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .btn-group {
+    display: inline-flex;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 2px;
+    gap: 2px;
+  }
+  button.btn {
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: calc(var(--radius, 10px) - 4px);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  button.btn:hover { color: var(--foreground); }
+  button.btn.active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  button.btn-outline {
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: calc(var(--radius, 10px) - 2px);
+    cursor: pointer;
+  }
+  button.btn-outline.active {
+    border-color: var(--primary);
+    background: var(--accent-surface, var(--accent));
+    color: var(--accent-foreground, var(--foreground));
+  }
+
+  /* Viewport */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--radius, 10px) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--muted);
+    user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+  }
+  .stage-wrap.mode-flicker { cursor: pointer; }
+  .stage-wrap.zoomed { cursor: crosshair; }
+  .stage-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    transform-origin: center center;
+    transition: transform 0.08s ease-out;
+  }
+  .stage-img.left-layer {
+    clip-path: inset(0 50% 0 0);
+  }
+  .split-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--primary-foreground);
+    box-shadow: 0 0 0 1px var(--border), 0 0 10px rgba(0,0,0,0.65);
+    pointer-events: none;
+    transform: translateX(-1px);
+  }
+  .split-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: 2px solid var(--primary-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    pointer-events: none;
+  }
+  .badge-pill {
+    position: absolute;
+    top: 10px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--background) 82%, transparent);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+  .badge-pill.left { left: 10px; }
+  .badge-pill.right { right: 10px; }
+  .badge-pill.center { left: 50%; transform: translateX(-50%); }
+
+  /* Side-by-side grid */
+  .sbs-grid {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sbs-grid.visible { display: grid; }
+  .sbs-card {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--radius, 10px) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--muted);
+  }
+  .sbs-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .pct-readout {
+    font-family: var(--font-mono, monospace);
+    font-size: 12px;
+    color: var(--muted-foreground);
+    min-width: 38px;
+    text-align: right;
+  }
+
+  /* Pair metrics */
+  .metrics-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 520px) {
+    .metrics-pair { grid-template-columns: 1fr; }
+  }
+  .metric-box {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 10px 12px;
+  }
+  .metric-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .metric-name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .tag.cloud { color: var(--chart-1); border-color: color-mix(in srgb, var(--chart-1) 45%, var(--border)); }
+  .tag.local { color: var(--chart-2); border-color: color-mix(in srgb, var(--chart-2) 45%, var(--border)); }
+  .tag.ref { color: var(--muted-foreground); }
+  .metric-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono, monospace);
+  }
+  .metric-stats b { color: var(--foreground); }
+
+  /* Section heading */
+  .section-title {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .section-sub {
+    margin: 0 0 12px 0;
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+
+  /* Benchmark table */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 5px 6px;
+    font-size: 11.5px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    vertical-align: middle;
+  }
+  tbody tr {
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  tbody tr:hover {
+    background: var(--secondary);
+  }
+  .mono { font-family: var(--font-mono, monospace); }
+  .nowrap { white-space: nowrap; }
+  .bar-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .bar-track {
+    width: 68px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--muted);
+    overflow: hidden;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .bar-fill {
+    display: block;
+    height: 100%;
+    min-width: 4px;
+    border-radius: 999px;
+  }
+  .ok-text { color: var(--success, var(--chart-2)); font-weight: 700; }
+  .warn-text { color: var(--destructive, var(--chart-5)); font-weight: 700; }
+
+  /* Scene gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  .thumb-card {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .thumb-card:hover {
+    border-color: var(--ring);
+    transform: translateY(-1px);
+  }
+  .thumb-card.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+  .thumb-split {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .thumb-split img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .thumb-split img.nb { clip-path: inset(0 50% 0 0); }
+  .thumb-divider {
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 1px;
+    background: rgba(255,255,255,0.75);
+  }
+  .thumb-meta {
+    padding: 7px 8px;
+  }
+  .thumb-title {
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+  }
+  .thumb-mae {
+    font-size: 10px;
+    font-family: var(--font-mono, monospace);
+    color: var(--muted-foreground);
+    display: flex;
+    justify-content: space-between;
+  }
+  #asset-bank { display: none !important; }
+</style>
+</head>
+<body>
+<div id="asset-bank" hidden>
+<img data-scene="s00" data-model="orig" src="img/s00_orig.jpg" alt="" loading="eager">
+<img data-scene="s00" data-model="nanobanana" src="img/s00_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s00" data-model="seedvr2_fp16" src="img/s00_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s00" data-model="reloaded" src="img/s00_reloaded.jpg" alt="" loading="eager">
+<img data-scene="s00" data-model="atd" src="img/s00_atd.jpg" alt="" loading="eager">
+<img data-scene="s00" data-model="dat2" src="img/s00_dat2.jpg" alt="" loading="eager">
+<img data-scene="s00" data-model="qwen" src="img/s00_qwen.jpg" alt="" loading="eager">
+<img data-scene="s00" data-model="seedvr2_int8" src="img/s00_seedvr2_int8.jpg" alt="" loading="eager">
+<img data-scene="s01" data-model="orig" src="img/s01_orig.jpg" alt="" loading="eager">
+<img data-scene="s01" data-model="nanobanana" src="img/s01_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s01" data-model="seedvr2_fp16" src="img/s01_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s01" data-model="reloaded" src="img/s01_reloaded.jpg" alt="" loading="eager">
+<img data-scene="s01" data-model="atd" src="img/s01_atd.jpg" alt="" loading="eager">
+<img data-scene="s01" data-model="dat2" src="img/s01_dat2.jpg" alt="" loading="eager">
+<img data-scene="s02" data-model="orig" src="img/s02_orig.jpg" alt="" loading="eager">
+<img data-scene="s02" data-model="nanobanana" src="img/s02_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s02" data-model="seedvr2_fp16" src="img/s02_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s02" data-model="reloaded" src="img/s02_reloaded.jpg" alt="" loading="eager">
+<img data-scene="s02" data-model="atd" src="img/s02_atd.jpg" alt="" loading="eager">
+<img data-scene="s02" data-model="dat2" src="img/s02_dat2.jpg" alt="" loading="eager">
+<img data-scene="s03" data-model="orig" src="img/s03_orig.jpg" alt="" loading="eager">
+<img data-scene="s03" data-model="nanobanana" src="img/s03_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s03" data-model="seedvr2_fp16" src="img/s03_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s04" data-model="orig" src="img/s04_orig.jpg" alt="" loading="eager">
+<img data-scene="s04" data-model="nanobanana" src="img/s04_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s04" data-model="seedvr2_fp16" src="img/s04_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s05" data-model="orig" src="img/s05_orig.jpg" alt="" loading="eager">
+<img data-scene="s05" data-model="nanobanana" src="img/s05_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s05" data-model="seedvr2_fp16" src="img/s05_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s06" data-model="orig" src="img/s06_orig.jpg" alt="" loading="eager">
+<img data-scene="s06" data-model="nanobanana" src="img/s06_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s06" data-model="seedvr2_fp16" src="img/s06_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s07" data-model="orig" src="img/s07_orig.jpg" alt="" loading="eager">
+<img data-scene="s07" data-model="nanobanana" src="img/s07_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s07" data-model="seedvr2_fp16" src="img/s07_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s08" data-model="orig" src="img/s08_orig.jpg" alt="" loading="eager">
+<img data-scene="s08" data-model="nanobanana" src="img/s08_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s08" data-model="seedvr2_fp16" src="img/s08_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s09" data-model="orig" src="img/s09_orig.jpg" alt="" loading="eager">
+<img data-scene="s09" data-model="nanobanana" src="img/s09_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s09" data-model="seedvr2_fp16" src="img/s09_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s10" data-model="orig" src="img/s10_orig.jpg" alt="" loading="eager">
+<img data-scene="s10" data-model="nanobanana" src="img/s10_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s10" data-model="seedvr2_fp16" src="img/s10_seedvr2_fp16.jpg" alt="" loading="eager">
+<img data-scene="s11" data-model="orig" src="img/s11_orig.jpg" alt="" loading="eager">
+<img data-scene="s11" data-model="nanobanana" src="img/s11_nanobanana.jpg" alt="" loading="eager">
+<img data-scene="s11" data-model="seedvr2_fp16" src="img/s11_seedvr2_fp16.jpg" alt="" loading="eager">
+</div>
+
+<div class="wrap">
+  <!-- Interactive Comparator -->
+  <div class="panel" id="comparator-top">
+    <div class="controls-grid">
+      <div class="control-group full">
+        <label class="field-label" for="scene-select">Scene (12 Featured · Top 3 Include All Local SR / Diffusion Models)</label>
+        <select id="scene-select"></select>
+      </div>
+      <div class="control-group">
+        <label class="field-label" for="left-select">Left / A Model</label>
+        <select id="left-select"></select>
+      </div>
+      <div class="control-group">
+        <label class="field-label" for="right-select">Right / B Model</label>
+        <select id="right-select"></select>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="btn-group" role="tablist">
+        <button class="btn active" data-mode="split">Split Slider</button>
+        <button class="btn" data-mode="sbs">Side-by-Side</button>
+        <button class="btn" data-mode="flicker">Flicker A / B</button>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn-outline" id="swap-btn" title="Swap Left and Right models">Swap A / B</button>
+        <button class="btn-outline" id="zoom-btn" title="Toggle 2× inspection zoom">2× Zoom: Off</button>
+      </div>
+    </div>
+
+    <!-- Split / Flicker Stage -->
+    <div class="stage-wrap" id="stage">
+      <img class="stage-img right-layer" id="img-right" alt="Right model">
+      <img class="stage-img left-layer" id="img-left" alt="Left model">
+      <div class="split-line" id="split-line"></div>
+      <div class="split-knob" id="split-knob"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg></div>
+      <div class="badge-pill left" id="badge-left"></div>
+      <div class="badge-pill right" id="badge-right"></div>
+      <div class="badge-pill center" id="badge-flicker" style="display:none;"></div>
+    </div>
+
+    <!-- Side-by-Side Stage -->
+    <div class="sbs-grid" id="sbs-stage">
+      <div class="sbs-card">
+        <img id="sbs-left" alt="Left model">
+        <div class="badge-pill left" id="sbs-badge-left"></div>
+      </div>
+      <div class="sbs-card">
+        <img id="sbs-right" alt="Right model">
+        <div class="badge-pill left" id="sbs-badge-right"></div>
+      </div>
+    </div>
+
+    <div class="slider-row" id="slider-row">
+      <input type="range" id="split-range" min="0" max="100" value="50" aria-label="Split position">
+      <span class="pct-readout" id="pct-readout">50%</span>
+    </div>
+
+    <div class="metrics-pair">
+      <div class="metric-box" id="metric-left"></div>
+      <div class="metric-box" id="metric-right"></div>
+    </div>
+  </div>
+
+  <!-- All Models Benchmark Table (Temple of Time Exterior) -->
+  <div class="panel">
+    <h3 class="section-title">All Tested Models — Temple of Time Exterior Benchmark</h3>
+    <p class="section-sub">Click any model row to load it on the Right side against Nano Banana (Left) on Temple of Time Exterior.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Where</th>
+            <th>Speed / Img</th>
+            <th>Align</th>
+            <th>MAE vs N64</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="bench-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 12-Scene Split Gallery -->
+  <div class="panel">
+    <h3 class="section-title">Nano Banana (Left) vs Local SeedVR2-7B Sharp FP16 (Right)</h3>
+    <p class="section-sub">Click any scene to inspect it interactively in the comparator above.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</div>
+
+<script>
+const SCENES = [{"id": "s00", "title": "Temple of Time \u2014 Day (Front)", "hasAllBench": true, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 5.18, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 5.5, "shift": "+0, +0", "res": "1280\u00d7960"}, "reloaded": {"mae": 7.66, "shift": "+0, +0", "res": "1280\u00d7960"}, "atd": {"mae": 5.9, "shift": "+0, +0", "res": "1280\u00d7960"}, "dat2": {"mae": 4.47, "shift": "+0, +0", "res": "1280\u00d7960"}, "qwen": {"mae": 41.71, "shift": "-1, -1", "res": "1280\u00d7960"}, "seedvr2_int8": {"mae": 6.4, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s01", "title": "Market Back Alley \u2014 Day (1)", "hasAllBench": true, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 9.89, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 6.06, "shift": "+0, +0", "res": "1280\u00d7960"}, "reloaded": {"mae": 7.82, "shift": "+0, +0", "res": "1280\u00d7960"}, "atd": {"mae": 5.88, "shift": "+0, +0", "res": "1280\u00d7960"}, "dat2": {"mae": 4.71, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s02", "title": "Link's House", "hasAllBench": true, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 10.4, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 8.02, "shift": "+0, +0", "res": "1280\u00d7960"}, "reloaded": {"mae": 11.12, "shift": "+0, +0", "res": "1280\u00d7960"}, "atd": {"mae": 8.15, "shift": "+0, +0", "res": "1280\u00d7960"}, "dat2": {"mae": 7.3, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s03", "title": "Happy Mask Shop", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 5.41, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 6.26, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s04", "title": "Temple of Time \u2014 Ruins (Front)", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 3.77, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 3.82, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s05", "title": "Temple of Time \u2014 Night (Front)", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 4.01, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 3.58, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s06", "title": "Market Back Alley \u2014 Night (1)", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 3.97, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 3.83, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s07", "title": "Market Entrance \u2014 Day", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 9.26, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 8.92, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s08", "title": "Mido's House", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 19.37, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 10.81, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s09", "title": "Saria's House", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 7.68, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 8.23, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s10", "title": "Market Potion Shop", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 6.6, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 5.43, "shift": "+0, +0", "res": "1280\u00d7960"}}}, {"id": "s11", "title": "Lon Lon Ranch Stables", "hasAllBench": false, "models": {"orig": {"mae": 0.0, "shift": "+0, +0", "res": "320\u00d7240"}, "nanobanana": {"mae": 7.33, "shift": "+0, +0", "res": "1152\u00d7864 \u2192 1280\u00d7960"}, "seedvr2_fp16": {"mae": 7.19, "shift": "+0, +0", "res": "1280\u00d7960"}}}];
+
+const MODEL_INFO = {
+  nanobanana: {
+    name: 'Nano Banana',
+    short: 'Nano Banana',
+    kind: 'cloud',
+    kindLabel: 'Cloud',
+    speed: '~20s (quota)',
+    hw: 'Cloud API',
+    verdict: 'Cleanest gradients & polish; ~13/4.8h cap'
+  },
+  seedvr2_fp16: {
+    name: 'SeedVR2-7B Sharp FP16',
+    short: 'SeedVR2 FP16',
+    kind: 'local',
+    kindLabel: 'Local GPU',
+    speed: '11.8s',
+    hw: 'RX 7900 XTX (ROCm)',
+    verdict: 'Best local — crisp, faithful, unlimited, 0 shift'
+  },
+  seedvr2_int8: {
+    name: 'SeedVR2-7B Sharp INT8',
+    short: 'SeedVR2 INT8',
+    kind: 'local',
+    kindLabel: 'Local GPU',
+    speed: '237s',
+    hw: 'RX 7900 XTX (Vulkan)',
+    verdict: 'Same arch as FP16, 20x slower via Vulkan'
+  },
+  qwen: {
+    name: 'Qwen-Image-Edit-2511',
+    short: 'Qwen Edit 2511',
+    kind: 'local',
+    kindLabel: 'Local GPU',
+    speed: '323s',
+    hw: 'RX 7900 XTX (GGUF)',
+    verdict: 'Re-lit sky, shifted (-1,-1), altered Triforce'
+  },
+  atd: {
+    name: '4xNomos8k ATD',
+    short: '4xNomos8k ATD',
+    kind: 'local',
+    kindLabel: 'Local SR',
+    speed: '0.4s',
+    hw: 'RX 7900 XTX (ROCm)',
+    verdict: 'Fast pure SR; softer stone/foliage detail'
+  },
+  dat2: {
+    name: '4xRealWebPhoto v4 DAT2',
+    short: '4xRealWebPhoto DAT2',
+    kind: 'local',
+    kindLabel: 'Local SR',
+    speed: '0.6s',
+    hw: 'RX 7900 XTX (ROCm)',
+    verdict: 'Fast pure SR; slightly painterly textures'
+  },
+  reloaded: {
+    name: 'OoT Reloaded v11',
+    short: 'OoT Reloaded',
+    kind: 'ref',
+    kindLabel: 'Baseline',
+    speed: 'Pre-packed',
+    hw: 'Legacy HD Pack',
+    verdict: 'Blurry/noisy older AI upscale baseline'
+  },
+  orig: {
+    name: 'N64 Original (320×240)',
+    short: 'N64 Original',
+    kind: 'ref',
+    kindLabel: 'ROM Source',
+    speed: '—',
+    hw: '1998 ROM JPEG',
+    verdict: 'Original 320×240 pre-rendered reference'
+  }
+};
+
+const MODEL_ORDER = ['nanobanana', 'seedvr2_fp16', 'seedvr2_int8', 'qwen', 'atd', 'dat2', 'reloaded', 'orig'];
+
+// Read inlined image src from #asset-bank
+const ASSET_SRC = {};
+document.querySelectorAll('#asset-bank img').forEach(img => {
+  const s = img.dataset.scene;
+  const m = img.dataset.model;
+  ASSET_SRC[s + ':' + m] = img.getAttribute('src');
+});
+
+let state = {
+  sceneIdx: 0,
+  left: 'nanobanana',
+  right: 'seedvr2_fp16',
+  mode: 'split',
+  splitPct: 50,
+  flickerShow: 'left',
+  zoom: false,
+  zoomX: 50,
+  zoomY: 50
+};
+
+const sceneSelect = document.getElementById('scene-select');
+const leftSelect = document.getElementById('left-select');
+const rightSelect = document.getElementById('right-select');
+const stage = document.getElementById('stage');
+const sbsStage = document.getElementById('sbs-stage');
+const imgLeft = document.getElementById('img-left');
+const imgRight = document.getElementById('img-right');
+const sbsLeft = document.getElementById('sbs-left');
+const sbsRight = document.getElementById('sbs-right');
+const splitLine = document.getElementById('split-line');
+const splitKnob = document.getElementById('split-knob');
+const splitRange = document.getElementById('split-range');
+const pctReadout = document.getElementById('pct-readout');
+const sliderRow = document.getElementById('slider-row');
+const badgeLeft = document.getElementById('badge-left');
+const badgeRight = document.getElementById('badge-right');
+const badgeFlicker = document.getElementById('badge-flicker');
+const sbsBadgeLeft = document.getElementById('sbs-badge-left');
+const sbsBadgeRight = document.getElementById('sbs-badge-right');
+const metricLeft = document.getElementById('metric-left');
+const metricRight = document.getElementById('metric-right');
+const zoomBtn = document.getElementById('zoom-btn');
+
+// Populate scene selector
+SCENES.forEach((sc, i) => {
+  const opt = document.createElement('option');
+  opt.value = i;
+  const count = Object.keys(sc.models).length;
+  opt.textContent = sc.title + (count > 3 ? ` (${count} models)` : ' (NB vs SeedVR2 vs N64)');
+  sceneSelect.appendChild(opt);
+});
+
+function populateModelSelects() {
+  const sc = SCENES[state.sceneIdx];
+  const avail = MODEL_ORDER.filter(k => sc.models[k]);
+  if (!sc.models[state.left]) state.left = avail[0];
+  if (!sc.models[state.right]) state.right = avail.find(k => k !== state.left) || avail[0];
+
+  [leftSelect, rightSelect].forEach((sel, idx) => {
+    sel.innerHTML = '';
+    avail.forEach(k => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = MODEL_INFO[k].name;
+      sel.appendChild(opt);
+    });
+    sel.value = idx === 0 ? state.left : state.right;
+  });
+}
+
+function renderMetricBox(el, sideLabel, mkey, mdata) {
+  const info = MODEL_INFO[mkey];
+  const shiftCls = mdata.shift === '+0, +0' ? 'ok-text' : 'warn-text';
+  el.innerHTML = `
+    <div class="metric-head">
+      <span class="metric-name">${sideLabel}: ${info.short}</span>
+      <span class="tag ${info.kind}">${info.kindLabel}</span>
+    </div>
+    <div class="metric-stats">
+      <span>Align: <b class="${shiftCls}">(${mdata.shift})</b></span>
+      <span>MAE: <b>${mkey === 'orig' ? '0.00 (ref)' : mdata.mae.toFixed(2)}</b></span>
+      <span>Speed: <b>${info.speed}</b></span>
+    </div>
+  `;
+}
+
+function applySplit() {
+  const p = state.splitPct;
+  splitRange.value = p;
+  pctReadout.textContent = Math.round(p) + '%';
+  if (state.mode === 'split') {
+    imgLeft.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+    imgLeft.style.opacity = '1';
+    splitLine.style.left = p + '%';
+    splitKnob.style.left = p + '%';
+  }
+}
+
+function applyZoom() {
+  const t = state.zoom ? `scale(2.15)` : 'scale(1)';
+  const o = `${state.zoomX}% ${state.zoomY}%`;
+  [imgLeft, imgRight].forEach(el => {
+    el.style.transformOrigin = o;
+    el.style.transform = t;
+  });
+  stage.classList.toggle('zoomed', state.zoom);
+  zoomBtn.classList.toggle('active', state.zoom);
+  zoomBtn.textContent = state.zoom ? '2× Zoom: On' : '2× Zoom: Off';
+}
+
+function render() {
+  const sc = SCENES[state.sceneIdx];
+  sceneSelect.value = state.sceneIdx;
+  populateModelSelects();
+
+  const srcL = ASSET_SRC[sc.id + ':' + state.left];
+  const srcR = ASSET_SRC[sc.id + ':' + state.right];
+  imgLeft.src = srcL;
+  imgRight.src = srcR;
+  sbsLeft.src = srcL;
+  sbsRight.src = srcR;
+
+  const nameL = MODEL_INFO[state.left].short;
+  const nameR = MODEL_INFO[state.right].short;
+  badgeLeft.textContent = 'A · ' + nameL;
+  badgeRight.textContent = 'B · ' + nameR;
+  sbsBadgeLeft.textContent = 'A · ' + nameL;
+  sbsBadgeRight.textContent = 'B · ' + nameR;
+
+  if (state.mode === 'sbs') {
+    stage.style.display = 'none';
+    sliderRow.style.display = 'none';
+    sbsStage.classList.add('visible');
+  } else if (state.mode === 'flicker') {
+    stage.style.display = 'block';
+    stage.classList.add('mode-flicker');
+    sliderRow.style.display = 'none';
+    sbsStage.classList.remove('visible');
+    splitLine.style.display = 'none';
+    splitKnob.style.display = 'none';
+    badgeLeft.style.display = 'none';
+    badgeRight.style.display = 'none';
+    badgeFlicker.style.display = 'block';
+    imgLeft.style.clipPath = 'none';
+    const showL = state.flickerShow === 'left';
+    imgLeft.style.opacity = showL ? '1' : '0';
+    badgeFlicker.textContent = (showL ? 'Showing A · ' + nameL : 'Showing B · ' + nameR) + ' (click to toggle)';
+  } else {
+    stage.style.display = 'block';
+    stage.classList.remove('mode-flicker');
+    sliderRow.style.display = 'flex';
+    sbsStage.classList.remove('visible');
+    splitLine.style.display = 'block';
+    splitKnob.style.display = 'flex';
+    badgeLeft.style.display = 'block';
+    badgeRight.style.display = 'block';
+    badgeFlicker.style.display = 'none';
+    applySplit();
+  }
+
+  renderMetricBox(metricLeft, 'A', state.left, sc.models[state.left]);
+  renderMetricBox(metricRight, 'B', state.right, sc.models[state.right]);
+  applyZoom();
+
+  document.querySelectorAll('.thumb-card').forEach((card, idx) => {
+    card.classList.toggle('active', idx === state.sceneIdx);
+  });
+}
+
+// Pointer dragging on stage
+let dragging = false;
+function updateFromPointer(e) {
+  const rect = stage.getBoundingClientRect();
+  const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+  const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+  if (state.zoom) {
+    state.zoomX = (x / rect.width) * 100;
+    state.zoomY = (y / rect.height) * 100;
+    applyZoom();
+  }
+  if (state.mode === 'split' && dragging) {
+    state.splitPct = (x / rect.width) * 100;
+    applySplit();
+  }
+}
+stage.addEventListener('pointerdown', e => {
+  if (state.mode === 'flicker') {
+    state.flickerShow = state.flickerShow === 'left' ? 'right' : 'left';
+    render();
+    return;
+  }
+  dragging = true;
+  stage.setPointerCapture(e.pointerId);
+  updateFromPointer(e);
+});
+stage.addEventListener('pointermove', updateFromPointer);
+stage.addEventListener('pointerup', () => { dragging = false; });
+
+splitRange.addEventListener('input', e => {
+  state.splitPct = Number(e.target.value);
+  applySplit();
+});
+
+sceneSelect.addEventListener('change', e => {
+  state.sceneIdx = Number(e.target.value);
+  render();
+});
+leftSelect.addEventListener('change', e => {
+  state.left = e.target.value;
+  render();
+});
+rightSelect.addEventListener('change', e => {
+  state.right = e.target.value;
+  render();
+});
+
+document.querySelectorAll('.btn-group .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn-group .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.mode = btn.dataset.mode;
+    render();
+  });
+});
+
+document.getElementById('swap-btn').addEventListener('click', () => {
+  const tmp = state.left;
+  state.left = state.right;
+  state.right = tmp;
+  render();
+});
+
+zoomBtn.addEventListener('click', () => {
+  state.zoom = !state.zoom;
+  if (!state.zoom) { state.zoomX = 50; state.zoomY = 50; }
+  applyZoom();
+});
+
+// Build benchmark table from Temple of Time Exterior (SCENES[0])
+const benchBody = document.getElementById('bench-tbody');
+const templeModels = SCENES[0].models;
+MODEL_ORDER.filter(k => k !== 'orig' && templeModels[k]).forEach(k => {
+  const info = MODEL_INFO[k];
+  const m = templeModels[k];
+  const tr = document.createElement('tr');
+  const pct = Math.min(100, (m.mae / 45) * 100);
+  const barColor = m.mae < 8 ? 'var(--chart-2)' : (m.mae < 15 ? 'var(--chart-3)' : 'var(--destructive, var(--chart-5))');
+  const shiftCls = m.shift === '+0, +0' ? 'ok-text' : 'warn-text';
+  tr.innerHTML = `
+    <td><b>${info.name}</b></td>
+    <td><span class="tag ${info.kind}">${info.kindLabel}</span></td>
+    <td class="mono nowrap">${info.speed}</td>
+    <td class="mono nowrap ${shiftCls}">(${m.shift})</td>
+    <td class="mono nowrap"><span class="bar-wrap"><span class="bar-track"><span class="bar-fill" style="width:${pct}%;background:${barColor};"></span></span><span>${m.mae.toFixed(2)}</span></span></td>
+    <td style="color:var(--muted-foreground);">${info.verdict}</td>
+  `;
+  tr.addEventListener('click', () => {
+    state.sceneIdx = 0;
+    state.left = 'nanobanana';
+    state.right = k === 'nanobanana' ? 'seedvr2_fp16' : k;
+    render();
+    document.getElementById('comparator-top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  benchBody.appendChild(tr);
+});
+
+// Build 12-scene split gallery
+const gallery = document.getElementById('gallery');
+SCENES.forEach((sc, idx) => {
+  const card = document.createElement('div');
+  card.className = 'thumb-card';
+  card.innerHTML = `
+    <div class="thumb-split">
+      <img src="${ASSET_SRC[sc.id + ':seedvr2_fp16']}" alt="${sc.title} SeedVR2">
+      <img class="nb" src="${ASSET_SRC[sc.id + ':nanobanana']}" alt="${sc.title} Nano Banana">
+      <div class="thumb-divider"></div>
+    </div>
+    <div class="thumb-meta">
+      <div class="thumb-title">${sc.title}</div>
+      <div class="thumb-mae">
+        <span>NB ${sc.models.nanobanana.mae.toFixed(1)}</span>
+        <span>SV2 ${sc.models.seedvr2_fp16.mae.toFixed(1)}</span>
+      </div>
+    </div>
+  `;
+  card.addEventListener('click', () => {
+    state.sceneIdx = idx;
+    state.left = 'nanobanana';
+    state.right = 'seedvr2_fp16';
+    render();
+    document.getElementById('comparator-top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  gallery.appendChild(card);
+});
+
+render();
+</script>
+</body>
+</html>

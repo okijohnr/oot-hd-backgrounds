@@ -1,0 +1,577 @@
+[
+  {
+    "id": "vr_ALVR_static_p12",
+    "vr": "vr_ALVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_ALVR_static_p12.png",
+    "panels": [
+      "gMarketPotionShopBgTex",
+      "gMarketPotionShop2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_DGVR_static_p12",
+    "vr": "vr_DGVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_DGVR_static_p12.png",
+    "panels": [
+      "gKakPotionShopBgTex",
+      "gKakPotionShop2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_FCVR_static_p12",
+    "vr": "vr_FCVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_FCVR_static_p12.png",
+    "panels": [
+      "gMaskShopBgTex",
+      "gMaskShop2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_GLVR_static_p12",
+    "vr": "vr_GLVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_GLVR_static_p12.png",
+    "panels": [
+      "gGoronShopBgTex",
+      "gGoronShop2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_IPVR_static_p12",
+    "vr": "vr_IPVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_IPVR_static_p12.png",
+    "panels": [
+      "gRichardsHouseBgTex",
+      "gRichardsHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_IPVR_static_p34",
+    "vr": "vr_IPVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_IPVR_static_p34.png",
+    "panels": [
+      "gRichardsHouse3BgTex",
+      "gRichardsHouse4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_K3VR_static_p12",
+    "vr": "vr_K3VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_K3VR_static_p12.png",
+    "panels": [
+      "gHouseOfTwinsBgTex",
+      "gHouseOfTwins2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_K3VR_static_p23",
+    "vr": "vr_K3VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_K3VR_static_p23.png",
+    "panels": [
+      "gHouseOfTwins2BgTex",
+      "gHouseOfTwins3BgTex"
+    ],
+    "keep_slots": [
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_K4VR_static_p12",
+    "vr": "vr_K4VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_K4VR_static_p12.png",
+    "panels": [
+      "gMidosHouseBgTex",
+      "gMidosHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_K4VR_static_p23",
+    "vr": "vr_K4VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_K4VR_static_p23.png",
+    "panels": [
+      "gMidosHouse2BgTex",
+      "gMidosHouse3BgTex"
+    ],
+    "keep_slots": [
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_K5VR_static_p12",
+    "vr": "vr_K5VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_K5VR_static_p12.png",
+    "panels": [
+      "gSariasHouseBgTex",
+      "gSariasHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_K5VR_static_p23",
+    "vr": "vr_K5VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_K5VR_static_p23.png",
+    "panels": [
+      "gSariasHouse2BgTex",
+      "gSariasHouse3BgTex"
+    ],
+    "keep_slots": [
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_KHVR_static_p12",
+    "vr": "vr_KHVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_KHVR_static_p12.png",
+    "panels": [
+      "gKnowItAllBrosHouseBgTex",
+      "gKnowItAllBrosHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_KHVR_static_p34",
+    "vr": "vr_KHVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_KHVR_static_p34.png",
+    "panels": [
+      "gKnowItAllBrosHouse3BgTex",
+      "gKnowItAllBrosHouse4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_KKRVR_static_p12",
+    "vr": "vr_KKRVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_KKRVR_static_p12.png",
+    "panels": [
+      "gCarpentersHouseBgTex",
+      "gCarpentersHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_KKRVR_static_p34",
+    "vr": "vr_KKRVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_KKRVR_static_p34.png",
+    "panels": [
+      "gCarpentersHouse3BgTex",
+      "gCarpentersHouse4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_KR3VR_static_p12",
+    "vr": "vr_KR3VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_KR3VR_static_p12.png",
+    "panels": [
+      "gBackAlleyHouseBgTex",
+      "gBackAlleyHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_KR3VR_static_p23",
+    "vr": "vr_KR3VR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_KR3VR_static_p23.png",
+    "panels": [
+      "gBackAlleyHouse2BgTex",
+      "gBackAlleyHouse3BgTex"
+    ],
+    "keep_slots": [
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_KSVR_static_p12",
+    "vr": "vr_KSVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_KSVR_static_p12.png",
+    "panels": [
+      "gKokiriShopBgTex",
+      "gKokiriShop2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_LBVR_static_p12",
+    "vr": "vr_LBVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_LBVR_static_p12.png",
+    "panels": [
+      "gCowHouseBgTex",
+      "gCowHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_LBVR_static_p34",
+    "vr": "vr_LBVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_LBVR_static_p34.png",
+    "panels": [
+      "gCowHouse3BgTex",
+      "gCowHouse4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_LHVR_static_p12",
+    "vr": "vr_LHVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_LHVR_static_p12.png",
+    "panels": [
+      "gLinksHouseBgTex",
+      "gLinksHouse2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_LHVR_static_p34",
+    "vr": "vr_LHVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_LHVR_static_p34.png",
+    "panels": [
+      "gLinksHouse3BgTex",
+      "gLinksHouse4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_MDVR_static_p12",
+    "vr": "vr_MDVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_MDVR_static_p12.png",
+    "panels": [
+      "gMarketDayBgTex",
+      "gMarketDay2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_MDVR_static_p34",
+    "vr": "vr_MDVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_MDVR_static_p34.png",
+    "panels": [
+      "gMarketDay3BgTex",
+      "gMarketDay4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_MLVR_static_p12",
+    "vr": "vr_MLVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_MLVR_static_p12.png",
+    "panels": [
+      "gStableBgTex",
+      "gStable2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_MLVR_static_p34",
+    "vr": "vr_MLVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_MLVR_static_p34.png",
+    "panels": [
+      "gStable3BgTex",
+      "gStable4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_MNVR_static_p12",
+    "vr": "vr_MNVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_MNVR_static_p12.png",
+    "panels": [
+      "gMarketNightBgTex",
+      "gMarketNight2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_MNVR_static_p34",
+    "vr": "vr_MNVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_MNVR_static_p34.png",
+    "panels": [
+      "gMarketNight3BgTex",
+      "gMarketNight4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_NSVR_static_p12",
+    "vr": "vr_NSVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_NSVR_static_p12.png",
+    "panels": [
+      "gBombchuShopBgTex",
+      "gBombchuShop2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_RUVR_static_p12",
+    "vr": "vr_RUVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_RUVR_static_p12.png",
+    "panels": [
+      "gMarketRuinsBgTex",
+      "gMarketRuins2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_RUVR_static_p34",
+    "vr": "vr_RUVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_RUVR_static_p34.png",
+    "panels": [
+      "gMarketRuins3BgTex",
+      "gMarketRuins4BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 32,
+    "pad_right": 32,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_SP1a_static_p12",
+    "vr": "vr_SP1a_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_SP1a_static_p12.png",
+    "panels": [
+      "gBazaarBgTex",
+      "gBazaar2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_TTVR_static_p12",
+    "vr": "vr_TTVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_TTVR_static_p12.png",
+    "panels": [
+      "gCarpentersTentBgTex",
+      "gCarpentersTent2BgTex"
+    ],
+    "keep_slots": [
+      0,
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_TTVR_static_p23",
+    "vr": "vr_TTVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_TTVR_static_p23.png",
+    "panels": [
+      "gCarpentersTent2BgTex",
+      "gCarpentersTent3BgTex"
+    ],
+    "keep_slots": [
+      1
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  },
+  {
+    "id": "vr_ZRVR_static_p12",
+    "vr": "vr_ZRVR_static",
+    "input": "/var/home/okijohnr/Projects/oot-hd-backgrounds/vr_pair_inputs/vr_ZRVR_static_p12.png",
+    "panels": [
+      "gZoraShopBgTex",
+      "gZoraShop2BgTex"
+    ],
+    "pad_left": 0,
+    "pad_right": 0,
+    "active_w": 506,
+    "active_h": 249
+  }
+]

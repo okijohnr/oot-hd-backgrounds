@@ -1,0 +1,380 @@
+[
+  {
+    "id": "s00",
+    "key": "shrine_scene/shrine_room_0Background_007AF0",
+    "title": "Temple of Time \u2014 Day (Front)",
+    "hasAllBench": true,
+    "models": {
+      "orig": {
+        "src": "img/s00_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s00_nanobanana.jpg",
+        "mae": 5.18,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s00_seedvr2_fp16.jpg",
+        "mae": 5.5,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "reloaded": {
+        "src": "img/s00_reloaded.jpg",
+        "mae": 7.66,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "atd": {
+        "src": "img/s00_atd.jpg",
+        "mae": 5.9,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "dat2": {
+        "src": "img/s00_dat2.jpg",
+        "mae": 4.47,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "qwen": {
+        "src": "img/s00_qwen.jpg",
+        "mae": 41.71,
+        "shift": "-1, -1",
+        "res": "1280\u00d7960"
+      },
+      "seedvr2_int8": {
+        "src": "img/s00_seedvr2_int8.jpg",
+        "mae": 6.4,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s01",
+    "key": "market_alley_scene/market_alley_room_0Background_000120",
+    "title": "Market Back Alley \u2014 Day (1)",
+    "hasAllBench": true,
+    "models": {
+      "orig": {
+        "src": "img/s01_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s01_nanobanana.jpg",
+        "mae": 9.89,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s01_seedvr2_fp16.jpg",
+        "mae": 6.06,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "reloaded": {
+        "src": "img/s01_reloaded.jpg",
+        "mae": 7.82,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "atd": {
+        "src": "img/s01_atd.jpg",
+        "mae": 5.88,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "dat2": {
+        "src": "img/s01_dat2.jpg",
+        "mae": 4.71,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s02",
+    "key": "link_home_scene/link_home_room_0Background_002480",
+    "title": "Link's House",
+    "hasAllBench": true,
+    "models": {
+      "orig": {
+        "src": "img/s02_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s02_nanobanana.jpg",
+        "mae": 10.4,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s02_seedvr2_fp16.jpg",
+        "mae": 8.02,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "reloaded": {
+        "src": "img/s02_reloaded.jpg",
+        "mae": 11.12,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "atd": {
+        "src": "img/s02_atd.jpg",
+        "mae": 8.15,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      },
+      "dat2": {
+        "src": "img/s02_dat2.jpg",
+        "mae": 7.3,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s03",
+    "key": "face_shop_scene/face_shop_room_0Background_008E40",
+    "title": "Happy Mask Shop",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s03_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s03_nanobanana.jpg",
+        "mae": 5.41,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s03_seedvr2_fp16.jpg",
+        "mae": 6.26,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s04",
+    "key": "shrine_r_scene/shrine_r_room_0Background_007AF0",
+    "title": "Temple of Time \u2014 Ruins (Front)",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s04_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s04_nanobanana.jpg",
+        "mae": 3.77,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s04_seedvr2_fp16.jpg",
+        "mae": 3.82,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s05",
+    "key": "shrine_n_scene/shrine_n_room_0Background_007B10",
+    "title": "Temple of Time \u2014 Night (Front)",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s05_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s05_nanobanana.jpg",
+        "mae": 4.01,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s05_seedvr2_fp16.jpg",
+        "mae": 3.58,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s06",
+    "key": "market_alley_n_scene/market_alley_n_room_0Background_000110",
+    "title": "Market Back Alley \u2014 Night (1)",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s06_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s06_nanobanana.jpg",
+        "mae": 3.97,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s06_seedvr2_fp16.jpg",
+        "mae": 3.83,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s07",
+    "key": "entra_scene/entra_room_0Background_000370",
+    "title": "Market Entrance \u2014 Day",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s07_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s07_nanobanana.jpg",
+        "mae": 9.26,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s07_seedvr2_fp16.jpg",
+        "mae": 8.92,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s08",
+    "key": "kokiri_home4_scene/kokiri_home4_room_0Background_0000F0",
+    "title": "Mido's House",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s08_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s08_nanobanana.jpg",
+        "mae": 19.37,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s08_seedvr2_fp16.jpg",
+        "mae": 10.81,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s09",
+    "key": "kokiri_home5_scene/kokiri_home5_room_0Background_0000E0",
+    "title": "Saria's House",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s09_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s09_nanobanana.jpg",
+        "mae": 7.68,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s09_seedvr2_fp16.jpg",
+        "mae": 8.23,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s10",
+    "key": "drag_scene/drag_room_0Background_006660",
+    "title": "Market Potion Shop",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s10_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s10_nanobanana.jpg",
+        "mae": 6.6,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s10_seedvr2_fp16.jpg",
+        "mae": 5.43,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  },
+  {
+    "id": "s11",
+    "key": "malon_stable_scene/malon_stable_room_0Background_008A50",
+    "title": "Lon Lon Ranch Stables",
+    "hasAllBench": false,
+    "models": {
+      "orig": {
+        "src": "img/s11_orig.jpg",
+        "mae": 0.0,
+        "shift": "+0, +0",
+        "res": "320\u00d7240"
+      },
+      "nanobanana": {
+        "src": "img/s11_nanobanana.jpg",
+        "mae": 7.33,
+        "shift": "+0, +0",
+        "res": "1152\u00d7864 \u2192 1280\u00d7960"
+      },
+      "seedvr2_fp16": {
+        "src": "img/s11_seedvr2_fp16.jpg",
+        "mae": 7.19,
+        "shift": "+0, +0",
+        "res": "1280\u00d7960"
+      }
+    }
+  }
+]

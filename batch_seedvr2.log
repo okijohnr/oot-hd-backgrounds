@@ -1,0 +1,2431 @@
+=== [1/3] Starting Fixed 35 (320x240 -> 1280x960) at Thu Dec 10 08:32:40 PM MST 2026 ===
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+📊 Initial CUDA memory: 23.92GB free / 23.98GB total
+⚠️  SeedVR2 optimizations check: SageAttention ❌ | Flash Attention ❌ | Triton ✅
+💡 Optional: pip install sageattention flash-attn
+/var/home/okijohnr/Projects/oot-hd-backgrounds/seedvr2_cli/src/common/config.py:25: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver("eval", eval)
+ 
+ 
+   ███████╗███████╗███████╗██████╗ ██╗   ██╗██████╗     ██████╗       ███████╗
+   ██╔════╝██╔════╝██╔════╝██╔══██╗██║   ██║██╔══██╗    ╚════██╗      ██╔════╝
+   ███████╗█████╗  █████╗  ██║  ██║██║   ██║██████╔╝     █████╔╝      ███████╗
+   ╚════██║██╔══╝  ██╔══╝  ██║  ██║╚██╗ ██╔╝██╔══██╗    ██╔═══╝       ╚════██║
+   ███████║███████╗███████╗██████╔╝ ╚████╔╝ ██║  ██║    ███████╗  ██╗ ███████║
+   ╚══════╝╚══════╝╚══════╝╚═════╝   ╚═══╝  ╚═╝  ╚═╝    ╚══════╝  ╚═╝ ╚══════╝
+   💻 CLI · v2.5.24                           © ByteDance Seed · NumZ · AInVFX
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 
+[20:32:47.918] 💾 VAE caching enabled: Using default system memory (CPU) for offload. Set --vae_offload_device explicitly to use a different device.
+[20:32:47.919] 📂 Found 35 media files to process
+[20:32:47.919] 🎬 Processing file 1/35
+[20:32:47.919] 🎬 Processing image: alley_shop_scene__alley_shop_room_0Background_001430.png
+[20:32:47.919] ℹ️   Requested output format: png
+[20:32:47.921] 🏃 Creating new runner: DiT=seedvr2_ema_7b_sharp_fp16.safetensors, VAE=ema_vae_fp16.safetensors
+[20:32:47.934] 🚀 Creating DiT model structure on meta device
+[20:32:48.023] 🎨 Creating VAE model structure on meta device
+[20:32:48.063]  
+[20:32:48.063] 🎬 Starting upscaling generation...
+[20:32:48.064] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:32:48.064] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:32:48.064]  
+[20:32:48.064]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:32:48.064] 🎨 Materializing VAE weights to CPU (offload device): ./models/SEEDVR2/ema_vae_fp16.safetensors
+[20:32:48.142] 💾 VAE model cached in memory (node cli_vae): ema_vae_fp16.safetensors
+[20:32:48.210] 🎨 Encoding batch 1/1
+[20:32:48.217] 📹   Sequence of 1 frames
+/var/home/okijohnr/Projects/oot-hd-backgrounds/.venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py:2755: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:338.)
+  hidden_states = F.scaled_dot_product_attention(
+[20:32:49.477]  
+[20:32:49.477]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:32:49.478] 🚀 Materializing DiT weights to CPU (offload device): ./models/SEEDVR2/seedvr2_ema_7b_sharp_fp16.safetensors
+[20:32:50.147] 💾 DiT model cached in memory (node cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:32:50.147] 💾 Runner template cached in memory: nodes cli_dit+cli_vae
+[20:32:59.387] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]/var/home/okijohnr/Projects/oot-hd-backgrounds/seedvr2_cli/src/models/dit_7b/attention.py:53: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:287.)
+  output_i = F.scaled_dot_product_attention(
+EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.84s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.84s/it]
+[20:33:05.251]  
+[20:33:05.251]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:33:05.251] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:33:05.282] 🎨 Decoding batch 1/1
+[20:33:05.282] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:33:07.490]  
+[20:33:07.490]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:33:07.490] 📹 Post-processing batch 1/1
+[20:33:07.494] 📹   Applying wavelet color reconstruction
+[20:33:07.516] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:33:07.542] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/alley_shop_scene__alley_shop_room_0Background_001430.png
+[20:33:07.542]  
+[20:33:07.542]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:33:07.542]  
+[20:33:07.542] 🎬 Processing file 2/35
+[20:33:07.542] 🎬 Processing image: drag_scene__drag_room_0Background_006660.png
+[20:33:07.542] ℹ️   Requested output format: png
+[20:33:07.548] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:33:07.548] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:33:07.548] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:33:07.554]  
+[20:33:07.554] 🎬 Starting upscaling generation...
+[20:33:07.554] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:33:07.554] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:33:07.554]  
+[20:33:07.554]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:33:07.586] 🎨 Encoding batch 1/1
+[20:33:07.586] 📹   Sequence of 1 frames
+[20:33:08.459]  
+[20:33:08.459]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:33:11.481] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.74s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.74s/it]
+[20:33:17.216]  
+[20:33:17.216]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:33:17.216] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:33:17.247] 🎨 Decoding batch 1/1
+[20:33:17.248] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:33:19.324]  
+[20:33:19.324]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:33:19.324] 📹 Post-processing batch 1/1
+[20:33:19.327] 📹   Applying wavelet color reconstruction
+[20:33:19.332] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:33:19.356] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/drag_scene__drag_room_0Background_006660.png
+[20:33:19.356]  
+[20:33:19.356]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:33:19.356]  
+[20:33:19.356] 🎬 Processing file 3/35
+[20:33:19.357] 🎬 Processing image: enrui_scene__enrui_room_0Background_000360.png
+[20:33:19.357] ℹ️   Requested output format: png
+[20:33:19.361] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:33:19.361] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:33:19.361] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:33:19.366]  
+[20:33:19.366] 🎬 Starting upscaling generation...
+[20:33:19.366] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:33:19.366] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:33:19.366]  
+[20:33:19.366]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:33:19.396] 🎨 Encoding batch 1/1
+[20:33:19.397] 📹   Sequence of 1 frames
+[20:33:20.243]  
+[20:33:20.243]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:33:22.946] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.73s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.73s/it]
+[20:33:28.371]  
+[20:33:28.371]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:33:28.371] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:33:28.403] 🎨 Decoding batch 1/1
+[20:33:28.404] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:33:30.488]  
+[20:33:30.489]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:33:30.489] 📹 Post-processing batch 1/1
+[20:33:30.492] 📹   Applying wavelet color reconstruction
+[20:33:30.497] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:33:30.523] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/enrui_scene__enrui_room_0Background_000360.png
+[20:33:30.524]  
+[20:33:30.524]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:33:30.524]  
+[20:33:30.524] 🎬 Processing file 4/35
+[20:33:30.524] 🎬 Processing image: entra_n_scene__entra_n_room_0Background_000370.png
+[20:33:30.524] ℹ️   Requested output format: png
+[20:33:30.528] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:33:30.528] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:33:30.528] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:33:30.532]  
+[20:33:30.532] 🎬 Starting upscaling generation...
+[20:33:30.532] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:33:30.532] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:33:30.532]  
+[20:33:30.532]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:33:30.562] 🎨 Encoding batch 1/1
+[20:33:30.563] 📹   Sequence of 1 frames
+[20:33:31.411]  
+[20:33:31.411]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:33:34.112] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]
+[20:33:39.374]  
+[20:33:39.374]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:33:39.374] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:33:39.406] 🎨 Decoding batch 1/1
+[20:33:39.407] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:33:41.480]  
+[20:33:41.480]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:33:41.480] 📹 Post-processing batch 1/1
+[20:33:41.483] 📹   Applying wavelet color reconstruction
+[20:33:41.487] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:33:41.511] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/entra_n_scene__entra_n_room_0Background_000370.png
+[20:33:41.511]  
+[20:33:41.511]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:33:41.511]  
+[20:33:41.511] 🎬 Processing file 5/35
+[20:33:41.511] 🎬 Processing image: entra_scene__entra_room_0Background_000370.png
+[20:33:41.511] ℹ️   Requested output format: png
+[20:33:41.514] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:33:41.514] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:33:41.514] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:33:41.519]  
+[20:33:41.520] 🎬 Starting upscaling generation...
+[20:33:41.520] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:33:41.520] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:33:41.520]  
+[20:33:41.520]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:33:41.551] 🎨 Encoding batch 1/1
+[20:33:41.551] 📹   Sequence of 1 frames
+[20:33:42.429]  
+[20:33:42.429]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:33:44.901] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+[20:33:49.942]  
+[20:33:49.942]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:33:49.942] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:33:49.973] 🎨 Decoding batch 1/1
+[20:33:49.974] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:33:52.069]  
+[20:33:52.069]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:33:52.069] 📹 Post-processing batch 1/1
+[20:33:52.072] 📹   Applying wavelet color reconstruction
+[20:33:52.076] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:33:52.101] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/entra_scene__entra_room_0Background_000370.png
+[20:33:52.101]  
+[20:33:52.101]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:33:52.101]  
+[20:33:52.101] 🎬 Processing file 6/35
+[20:33:52.101] 🎬 Processing image: face_shop_scene__face_shop_room_0Background_008E40.png
+[20:33:52.101] ℹ️   Requested output format: png
+[20:33:52.104] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:33:52.104] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:33:52.104] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:33:52.108]  
+[20:33:52.108] 🎬 Starting upscaling generation...
+[20:33:52.108] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:33:52.108] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:33:52.108]  
+[20:33:52.108]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:33:52.138] 🎨 Encoding batch 1/1
+[20:33:52.138] 📹   Sequence of 1 frames
+[20:33:53.018]  
+[20:33:53.018]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:33:55.626] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.69s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.69s/it]
+[20:34:00.391]  
+[20:34:00.391]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:34:00.391] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:34:00.422] 🎨 Decoding batch 1/1
+[20:34:00.422] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:34:02.515]  
+[20:34:02.515]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:34:02.515] 📹 Post-processing batch 1/1
+[20:34:02.518] 📹   Applying wavelet color reconstruction
+[20:34:02.523] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:34:02.547] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/face_shop_scene__face_shop_room_0Background_008E40.png
+[20:34:02.548]  
+[20:34:02.548]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:34:02.548]  
+[20:34:02.548] 🎬 Processing file 7/35
+[20:34:02.548] 🎬 Processing image: golon_scene__golon_room_0Background_0009D0.png
+[20:34:02.548] ℹ️   Requested output format: png
+[20:34:02.552] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:34:02.552] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:34:02.553] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:34:02.556]  
+[20:34:02.556] 🎬 Starting upscaling generation...
+[20:34:02.556] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:34:02.556] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:34:02.556]  
+[20:34:02.556]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:34:02.585] 🎨 Encoding batch 1/1
+[20:34:02.586] 📹   Sequence of 1 frames
+[20:34:03.432]  
+[20:34:03.432]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:34:05.602] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.70s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.70s/it]
+[20:34:10.283]  
+[20:34:10.283]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:34:10.283] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:34:10.315] 🎨 Decoding batch 1/1
+[20:34:10.316] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:34:12.391]  
+[20:34:12.391]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:34:12.391] 📹 Post-processing batch 1/1
+[20:34:12.394] 📹   Applying wavelet color reconstruction
+[20:34:12.399] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:34:12.421] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/golon_scene__golon_room_0Background_0009D0.png
+[20:34:12.421]  
+[20:34:12.421]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:34:12.421]  
+[20:34:12.421] 🎬 Processing file 8/35
+[20:34:12.421] 🎬 Processing image: hut_scene__hut_room_0Background_003DA0.png
+[20:34:12.421] ℹ️   Requested output format: png
+[20:34:12.424] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:34:12.424] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:34:12.424] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:34:12.428]  
+[20:34:12.428] 🎬 Starting upscaling generation...
+[20:34:12.428] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:34:12.428] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:34:12.428]  
+[20:34:12.428]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:34:12.458] 🎨 Encoding batch 1/1
+[20:34:12.458] 📹   Sequence of 1 frames
+[20:34:13.318]  
+[20:34:13.318]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:34:15.455] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.69s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.69s/it]
+[20:34:19.908]  
+[20:34:19.908]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:34:19.908] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:34:19.938] 🎨 Decoding batch 1/1
+[20:34:19.939] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:34:22.048]  
+[20:34:22.048]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:34:22.048] 📹 Post-processing batch 1/1
+[20:34:22.051] 📹   Applying wavelet color reconstruction
+[20:34:22.056] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:34:22.080] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/hut_scene__hut_room_0Background_003DA0.png
+[20:34:22.080]  
+[20:34:22.080]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:34:22.080]  
+[20:34:22.080] 🎬 Processing file 9/35
+[20:34:22.080] 🎬 Processing image: impa_scene__impa_room_0Background_0017A0.png
+[20:34:22.080] ℹ️   Requested output format: png
+[20:34:22.083] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:34:22.083] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:34:22.083] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:34:22.089]  
+[20:34:22.089] 🎬 Starting upscaling generation...
+[20:34:22.089] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:34:22.089] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:34:22.089]  
+[20:34:22.089]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:34:22.120] 🎨 Encoding batch 1/1
+[20:34:22.120] 📹   Sequence of 1 frames
+[20:34:22.954]  
+[20:34:22.954]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:34:24.803] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:34:29.291]  
+[20:34:29.291]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:34:29.291] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:34:29.324] 🎨 Decoding batch 1/1
+[20:34:29.325] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:34:31.445]  
+[20:34:31.445]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:34:31.445] 📹 Post-processing batch 1/1
+[20:34:31.448] 📹   Applying wavelet color reconstruction
+[20:34:31.453] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:34:31.476] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/impa_scene__impa_room_0Background_0017A0.png
+[20:34:31.476]  
+[20:34:31.476]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:34:31.477]  
+[20:34:31.477] 🎬 Processing file 10/35
+[20:34:31.477] 🎬 Processing image: kakariko3_scene__kakariko3_room_0Background_004D80.png
+[20:34:31.477] ℹ️   Requested output format: png
+[20:34:31.478] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:34:31.478] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:34:31.479] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:34:31.482]  
+[20:34:31.482] 🎬 Starting upscaling generation...
+[20:34:31.482] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:34:31.482] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:34:31.482]  
+[20:34:31.482]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:34:31.512] 🎨 Encoding batch 1/1
+[20:34:31.512] 📹   Sequence of 1 frames
+[20:34:32.386]  
+[20:34:32.386]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:34:34.170] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+[20:34:38.716]  
+[20:34:38.716]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:34:38.716] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:34:38.748] 🎨 Decoding batch 1/1
+[20:34:38.748] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:34:40.855]  
+[20:34:40.855]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:34:40.855] 📹 Post-processing batch 1/1
+[20:34:40.858] 📹   Applying wavelet color reconstruction
+[20:34:40.863] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:34:40.888] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/kakariko3_scene__kakariko3_room_0Background_004D80.png
+[20:34:40.888]  
+[20:34:40.888]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:34:40.888]  
+[20:34:40.888] 🎬 Processing file 11/35
+[20:34:40.888] 🎬 Processing image: kakariko_scene__kakariko_room_0Background_0057C0.png
+[20:34:40.888] ℹ️   Requested output format: png
+[20:34:40.893] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:34:40.893] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:34:40.893] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:34:40.897]  
+[20:34:40.897] 🎬 Starting upscaling generation...
+[20:34:40.897] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:34:40.897] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:34:40.897]  
+[20:34:40.897]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:34:40.927] 🎨 Encoding batch 1/1
+[20:34:40.928] 📹   Sequence of 1 frames
+[20:34:41.778]  
+[20:34:41.778]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:34:43.562] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:34:48.094]  
+[20:34:48.094]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:34:48.094] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:34:48.126] 🎨 Decoding batch 1/1
+[20:34:48.126] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:34:50.238]  
+[20:34:50.238]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:34:50.238] 📹 Post-processing batch 1/1
+[20:34:50.241] 📹   Applying wavelet color reconstruction
+[20:34:50.246] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:34:50.269] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/kakariko_scene__kakariko_room_0Background_0057C0.png
+[20:34:50.269]  
+[20:34:50.269]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:34:50.269]  
+[20:34:50.269] 🎬 Processing file 12/35
+[20:34:50.269] 🎬 Processing image: kokiri_home3_scene__kokiri_home3_room_0Background_0020C0.png
+[20:34:50.269] ℹ️   Requested output format: png
+[20:34:50.274] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:34:50.274] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:34:50.275] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:34:50.278]  
+[20:34:50.278] 🎬 Starting upscaling generation...
+[20:34:50.278] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:34:50.278] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:34:50.278]  
+[20:34:50.278]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:34:50.309] 🎨 Encoding batch 1/1
+[20:34:50.309] 📹   Sequence of 1 frames
+[20:34:51.162]  
+[20:34:51.163]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:34:52.890] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:34:57.256]  
+[20:34:57.256]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:34:57.256] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:34:57.287] 🎨 Decoding batch 1/1
+[20:34:57.288] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:34:59.425]  
+[20:34:59.425]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:34:59.425] 📹 Post-processing batch 1/1
+[20:34:59.428] 📹   Applying wavelet color reconstruction
+[20:34:59.433] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:34:59.457] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/kokiri_home3_scene__kokiri_home3_room_0Background_0020C0.png
+[20:34:59.457]  
+[20:34:59.457]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:34:59.457]  
+[20:34:59.457] 🎬 Processing file 13/35
+[20:34:59.457] 🎬 Processing image: kokiri_home4_scene__kokiri_home4_room_0Background_0000F0.png
+[20:34:59.457] ℹ️   Requested output format: png
+[20:34:59.462] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:34:59.462] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:34:59.462] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:34:59.465]  
+[20:34:59.465] 🎬 Starting upscaling generation...
+[20:34:59.465] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:34:59.465] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:34:59.465]  
+[20:34:59.465]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:34:59.496] 🎨 Encoding batch 1/1
+[20:34:59.496] 📹   Sequence of 1 frames
+[20:35:00.378]  
+[20:35:00.378]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:35:02.027] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.77s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.77s/it]
+[20:35:06.307]  
+[20:35:06.307]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:35:06.307] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:35:06.339] 🎨 Decoding batch 1/1
+[20:35:06.340] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:35:08.447]  
+[20:35:08.448]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:35:08.448] 📹 Post-processing batch 1/1
+[20:35:08.451] 📹   Applying wavelet color reconstruction
+[20:35:08.455] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:35:08.480] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/kokiri_home4_scene__kokiri_home4_room_0Background_0000F0.png
+[20:35:08.480]  
+[20:35:08.480]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:35:08.480]  
+[20:35:08.480] 🎬 Processing file 14/35
+[20:35:08.480] 🎬 Processing image: kokiri_home5_scene__kokiri_home5_room_0Background_0000E0.png
+[20:35:08.480] ℹ️   Requested output format: png
+[20:35:08.482] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:35:08.482] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:35:08.482] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:35:08.486]  
+[20:35:08.486] 🎬 Starting upscaling generation...
+[20:35:08.486] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:35:08.486] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:35:08.486]  
+[20:35:08.486]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:35:08.516] 🎨 Encoding batch 1/1
+[20:35:08.517] 📹   Sequence of 1 frames
+[20:35:09.372]  
+[20:35:09.372]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:35:11.092] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.74s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.74s/it]
+[20:35:15.338]  
+[20:35:15.338]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:35:15.338] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:35:15.371] 🎨 Decoding batch 1/1
+[20:35:15.371] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:35:17.474]  
+[20:35:17.474]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:35:17.474] 📹 Post-processing batch 1/1
+[20:35:17.476] 📹   Applying wavelet color reconstruction
+[20:35:17.481] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:35:17.505] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/kokiri_home5_scene__kokiri_home5_room_0Background_0000E0.png
+[20:35:17.505]  
+[20:35:17.505]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:35:17.505]  
+[20:35:17.505] 🎬 Processing file 15/35
+[20:35:17.505] 🎬 Processing image: kokiri_home_scene__kokiri_home_room_0Background_006430.png
+[20:35:17.505] ℹ️   Requested output format: png
+[20:35:17.510] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:35:17.510] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:35:17.510] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:35:17.514]  
+[20:35:17.514] 🎬 Starting upscaling generation...
+[20:35:17.514] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:35:17.514] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:35:17.514]  
+[20:35:17.514]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:35:17.545] 🎨 Encoding batch 1/1
+[20:35:17.545] 📹   Sequence of 1 frames
+[20:35:18.397]  
+[20:35:18.397]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:35:20.223] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.73s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.73s/it]
+[20:35:24.798]  
+[20:35:24.799]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:35:24.799] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:35:24.831] 🎨 Decoding batch 1/1
+[20:35:24.831] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:35:26.949]  
+[20:35:26.949]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:35:26.949] 📹 Post-processing batch 1/1
+[20:35:26.952] 📹   Applying wavelet color reconstruction
+[20:35:26.957] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:35:26.980] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/kokiri_home_scene__kokiri_home_room_0Background_006430.png
+[20:35:26.980]  
+[20:35:26.980]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:35:26.980]  
+[20:35:26.980] 🎬 Processing file 16/35
+[20:35:26.980] 🎬 Processing image: kokiri_shop_scene__kokiri_shop_room_0Background_00B490.png
+[20:35:26.980] ℹ️   Requested output format: png
+[20:35:26.985] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:35:26.985] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:35:26.985] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:35:26.991]  
+[20:35:26.991] 🎬 Starting upscaling generation...
+[20:35:26.991] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:35:26.991] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:35:26.991]  
+[20:35:26.991]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:35:27.021] 🎨 Encoding batch 1/1
+[20:35:27.021] 📹   Sequence of 1 frames
+[20:35:27.875]  
+[20:35:27.875]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:35:29.612] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+[20:35:34.037]  
+[20:35:34.037]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:35:34.037] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:35:34.069] 🎨 Decoding batch 1/1
+[20:35:34.069] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:35:36.191]  
+[20:35:36.191]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:35:36.191] 📹 Post-processing batch 1/1
+[20:35:36.194] 📹   Applying wavelet color reconstruction
+[20:35:36.199] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:35:36.221] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/kokiri_shop_scene__kokiri_shop_room_0Background_00B490.png
+[20:35:36.221]  
+[20:35:36.221]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:35:36.221]  
+[20:35:36.221] 🎬 Processing file 17/35
+[20:35:36.222] 🎬 Processing image: labo_scene__labo_room_0Background_006EF0.png
+[20:35:36.222] ℹ️   Requested output format: png
+[20:35:36.227] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:35:36.227] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:35:36.227] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:35:36.230]  
+[20:35:36.230] 🎬 Starting upscaling generation...
+[20:35:36.230] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:35:36.230] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:35:36.230]  
+[20:35:36.230]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:35:36.261] 🎨 Encoding batch 1/1
+[20:35:36.261] 📹   Sequence of 1 frames
+[20:35:37.122]  
+[20:35:37.122]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:35:38.798] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]
+[20:35:43.076]  
+[20:35:43.076]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:35:43.076] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:35:43.108] 🎨 Decoding batch 1/1
+[20:35:43.109] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:35:45.212]  
+[20:35:45.212]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:35:45.212] 📹 Post-processing batch 1/1
+[20:35:45.214] 📹   Applying wavelet color reconstruction
+[20:35:45.219] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:35:45.242] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/labo_scene__labo_room_0Background_006EF0.png
+[20:35:45.242]  
+[20:35:45.242]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:35:45.242]  
+[20:35:45.242] 🎬 Processing file 18/35
+[20:35:45.242] 🎬 Processing image: link_home_scene__link_home_room_0Background_002480.png
+[20:35:45.242] ℹ️   Requested output format: png
+[20:35:45.247] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:35:45.247] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:35:45.247] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:35:45.250]  
+[20:35:45.250] 🎬 Starting upscaling generation...
+[20:35:45.250] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:35:45.250] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:35:45.250]  
+[20:35:45.250]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:35:45.281] 🎨 Encoding batch 1/1
+[20:35:45.281] 📹   Sequence of 1 frames
+[20:35:46.137]  
+[20:35:46.137]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:35:47.770] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+[20:35:52.054]  
+[20:35:52.054]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:35:52.054] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:35:52.086] 🎨 Decoding batch 1/1
+[20:35:52.086] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:35:54.218]  
+[20:35:54.218]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:35:54.218] 📹 Post-processing batch 1/1
+[20:35:54.221] 📹   Applying wavelet color reconstruction
+[20:35:54.225] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:35:54.248] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/link_home_scene__link_home_room_0Background_002480.png
+[20:35:54.248]  
+[20:35:54.248]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:35:54.248]  
+[20:35:54.248] 🎬 Processing file 19/35
+[20:35:54.248] 🎬 Processing image: malon_stable_scene__malon_stable_room_0Background_008A50.png
+[20:35:54.248] ℹ️   Requested output format: png
+[20:35:54.250] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:35:54.250] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:35:54.251] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:35:54.256]  
+[20:35:54.256] 🎬 Starting upscaling generation...
+[20:35:54.256] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:35:54.256] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:35:54.256]  
+[20:35:54.256]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:35:54.286] 🎨 Encoding batch 1/1
+[20:35:54.286] 📹   Sequence of 1 frames
+[20:35:55.165]  
+[20:35:55.165]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:35:57.002] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]
+[20:36:01.332]  
+[20:36:01.332]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:36:01.332] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:36:01.364] 🎨 Decoding batch 1/1
+[20:36:01.365] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:36:03.497]  
+[20:36:03.497]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:36:03.497] 📹 Post-processing batch 1/1
+[20:36:03.500] 📹   Applying wavelet color reconstruction
+[20:36:03.505] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:36:03.527] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/malon_stable_scene__malon_stable_room_0Background_008A50.png
+[20:36:03.527]  
+[20:36:03.527]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:36:03.527]  
+[20:36:03.527] 🎬 Processing file 20/35
+[20:36:03.527] 🎬 Processing image: market_alley_n_scene__market_alley_n_room_0Background_000110.png
+[20:36:03.527] ℹ️   Requested output format: png
+[20:36:03.532] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:36:03.532] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:36:03.532] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:36:03.536]  
+[20:36:03.536] 🎬 Starting upscaling generation...
+[20:36:03.536] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:36:03.536] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:36:03.536]  
+[20:36:03.536]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:36:03.566] 🎨 Encoding batch 1/1
+[20:36:03.567] 📹   Sequence of 1 frames
+[20:36:04.444]  
+[20:36:04.444]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:36:06.502] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+[20:36:10.795]  
+[20:36:10.795]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:36:10.795] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:36:10.827] 🎨 Decoding batch 1/1
+[20:36:10.827] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:36:12.965]  
+[20:36:12.965]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:36:12.965] 📹 Post-processing batch 1/1
+[20:36:12.968] 📹   Applying wavelet color reconstruction
+[20:36:12.972] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:36:12.995] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/market_alley_n_scene__market_alley_n_room_0Background_000110.png
+[20:36:12.995]  
+[20:36:12.995]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:36:12.995]  
+[20:36:12.995] 🎬 Processing file 21/35
+[20:36:12.995] 🎬 Processing image: market_alley_n_scene__market_alley_n_room_0Background_025910.png
+[20:36:12.995] ℹ️   Requested output format: png
+[20:36:13.001] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:36:13.001] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:36:13.001] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:36:13.005]  
+[20:36:13.005] 🎬 Starting upscaling generation...
+[20:36:13.005] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:36:13.005] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:36:13.005]  
+[20:36:13.005]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:36:13.035] 🎨 Encoding batch 1/1
+[20:36:13.035] 📹   Sequence of 1 frames
+[20:36:13.902]  
+[20:36:13.902]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:36:15.893] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:36:20.209]  
+[20:36:20.209]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:36:20.209] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:36:20.240] 🎨 Decoding batch 1/1
+[20:36:20.241] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:36:22.396]  
+[20:36:22.396]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:36:22.396] 📹 Post-processing batch 1/1
+[20:36:22.399] 📹   Applying wavelet color reconstruction
+[20:36:22.403] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:36:22.427] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/market_alley_n_scene__market_alley_n_room_0Background_025910.png
+[20:36:22.427]  
+[20:36:22.427]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:36:22.427]  
+[20:36:22.427] 🎬 Processing file 22/35
+[20:36:22.427] 🎬 Processing image: market_alley_n_scene__market_alley_n_room_0Background_04B110.png
+[20:36:22.427] ℹ️   Requested output format: png
+[20:36:22.431] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:36:22.431] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:36:22.432] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:36:22.436]  
+[20:36:22.436] 🎬 Starting upscaling generation...
+[20:36:22.436] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:36:22.436] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:36:22.436]  
+[20:36:22.436]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:36:22.466] 🎨 Encoding batch 1/1
+[20:36:22.466] 📹   Sequence of 1 frames
+[20:36:23.329]  
+[20:36:23.329]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:36:25.609] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:36:31.315]  
+[20:36:31.315]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:36:31.315] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:36:31.347] 🎨 Decoding batch 1/1
+[20:36:31.347] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:36:33.460]  
+[20:36:33.460]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:36:33.460] 📹 Post-processing batch 1/1
+[20:36:33.463] 📹   Applying wavelet color reconstruction
+[20:36:33.469] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:36:33.494] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/market_alley_n_scene__market_alley_n_room_0Background_04B110.png
+[20:36:33.494]  
+[20:36:33.494]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:36:33.494]  
+[20:36:33.494] 🎬 Processing file 23/35
+[20:36:33.494] 🎬 Processing image: market_alley_scene__market_alley_room_0Background_000120.png
+[20:36:33.494] ℹ️   Requested output format: png
+[20:36:33.514] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:36:33.514] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:36:33.514] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:36:33.520]  
+[20:36:33.520] 🎬 Starting upscaling generation...
+[20:36:33.520] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:36:33.520] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:36:33.520]  
+[20:36:33.520]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:36:33.550] 🎨 Encoding batch 1/1
+[20:36:33.551] 📹   Sequence of 1 frames
+[20:36:34.432]  
+[20:36:34.432]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:36:37.245] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.74s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.74s/it]
+[20:36:42.740]  
+[20:36:42.740]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:36:42.740] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:36:42.772] 🎨 Decoding batch 1/1
+[20:36:42.772] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:36:44.894]  
+[20:36:44.894]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:36:44.894] 📹 Post-processing batch 1/1
+[20:36:44.896] 📹   Applying wavelet color reconstruction
+[20:36:44.901] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:36:44.928] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/market_alley_scene__market_alley_room_0Background_000120.png
+[20:36:44.928]  
+[20:36:44.928]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:36:44.928]  
+[20:36:44.928] 🎬 Processing file 24/35
+[20:36:44.928] 🎬 Processing image: market_alley_scene__market_alley_room_0Background_025920.png
+[20:36:44.928] ℹ️   Requested output format: png
+[20:36:44.933] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:36:44.933] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:36:44.933] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:36:44.937]  
+[20:36:44.937] 🎬 Starting upscaling generation...
+[20:36:44.937] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:36:44.937] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:36:44.937]  
+[20:36:44.937]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:36:44.969] 🎨 Encoding batch 1/1
+[20:36:44.969] 📹   Sequence of 1 frames
+[20:36:45.816]  
+[20:36:45.816]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:36:48.578] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:36:53.983]  
+[20:36:53.983]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:36:53.983] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:36:54.015] 🎨 Decoding batch 1/1
+[20:36:54.015] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:36:56.150]  
+[20:36:56.150]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:36:56.150] 📹 Post-processing batch 1/1
+[20:36:56.154] 📹   Applying wavelet color reconstruction
+[20:36:56.159] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:36:56.184] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/market_alley_scene__market_alley_room_0Background_025920.png
+[20:36:56.184]  
+[20:36:56.184]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:36:56.184]  
+[20:36:56.184] 🎬 Processing file 25/35
+[20:36:56.184] 🎬 Processing image: market_alley_scene__market_alley_room_0Background_04B120.png
+[20:36:56.184] ℹ️   Requested output format: png
+[20:36:56.189] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:36:56.189] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:36:56.189] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:36:56.195]  
+[20:36:56.195] 🎬 Starting upscaling generation...
+[20:36:56.195] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:36:56.195] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:36:56.195]  
+[20:36:56.195]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:36:56.226] 🎨 Encoding batch 1/1
+[20:36:56.226] 📹   Sequence of 1 frames
+[20:36:57.082]  
+[20:36:57.082]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:36:59.400] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]
+[20:37:05.001]  
+[20:37:05.001]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:37:05.001] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:37:05.032] 🎨 Decoding batch 1/1
+[20:37:05.033] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:37:07.144]  
+[20:37:07.144]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:37:07.144] 📹 Post-processing batch 1/1
+[20:37:07.148] 📹   Applying wavelet color reconstruction
+[20:37:07.153] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:37:07.178] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/market_alley_scene__market_alley_room_0Background_04B120.png
+[20:37:07.178]  
+[20:37:07.178]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:37:07.178]  
+[20:37:07.178] 🎬 Processing file 26/35
+[20:37:07.179] 🎬 Processing image: night_shop_scene__night_shop_room_0Background_003160.png
+[20:37:07.179] ℹ️   Requested output format: png
+[20:37:07.183] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:37:07.183] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:37:07.183] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:37:07.187]  
+[20:37:07.187] 🎬 Starting upscaling generation...
+[20:37:07.187] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:37:07.187] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:37:07.187]  
+[20:37:07.187]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:37:07.218] 🎨 Encoding batch 1/1
+[20:37:07.218] 📹   Sequence of 1 frames
+[20:37:08.076]  
+[20:37:08.076]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:37:10.513] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:37:16.174]  
+[20:37:16.174]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:37:16.174] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:37:16.205] 🎨 Decoding batch 1/1
+[20:37:16.206] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:37:18.317]  
+[20:37:18.317]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:37:18.317] 📹 Post-processing batch 1/1
+[20:37:18.320] 📹   Applying wavelet color reconstruction
+[20:37:18.325] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:37:18.347] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/night_shop_scene__night_shop_room_0Background_003160.png
+[20:37:18.347]  
+[20:37:18.347]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:37:18.347]  
+[20:37:18.347] 🎬 Processing file 27/35
+[20:37:18.347] 🎬 Processing image: shop1_scene__shop1_room_0Background_003FB0.png
+[20:37:18.347] ℹ️   Requested output format: png
+[20:37:18.352] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:37:18.352] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:37:18.352] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:37:18.358]  
+[20:37:18.358] 🎬 Starting upscaling generation...
+[20:37:18.358] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:37:18.358] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:37:18.358]  
+[20:37:18.358]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:37:18.388] 🎨 Encoding batch 1/1
+[20:37:18.388] 📹   Sequence of 1 frames
+[20:37:19.289]  
+[20:37:19.289]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:37:21.714] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+[20:37:27.397]  
+[20:37:27.397]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:37:27.397] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:37:27.429] 🎨 Decoding batch 1/1
+[20:37:27.429] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:37:29.531]  
+[20:37:29.531]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:37:29.531] 📹 Post-processing batch 1/1
+[20:37:29.534] 📹   Applying wavelet color reconstruction
+[20:37:29.538] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:37:29.561] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/shop1_scene__shop1_room_0Background_003FB0.png
+[20:37:29.561]  
+[20:37:29.561]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:37:29.561]  
+[20:37:29.561] 🎬 Processing file 28/35
+[20:37:29.561] 🎬 Processing image: shrine_n_scene__shrine_n_room_0Background_007B10.png
+[20:37:29.561] ℹ️   Requested output format: png
+[20:37:29.564] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:37:29.564] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:37:29.564] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:37:29.567]  
+[20:37:29.567] 🎬 Starting upscaling generation...
+[20:37:29.567] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:37:29.567] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:37:29.567]  
+[20:37:29.567]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:37:29.598] 🎨 Encoding batch 1/1
+[20:37:29.598] 📹   Sequence of 1 frames
+[20:37:30.446]  
+[20:37:30.446]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:37:33.541] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:37:38.960]  
+[20:37:38.960]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:37:38.960] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:37:38.992] 🎨 Decoding batch 1/1
+[20:37:38.993] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:37:41.022]  
+[20:37:41.022]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:37:41.022] 📹 Post-processing batch 1/1
+[20:37:41.025] 📹   Applying wavelet color reconstruction
+[20:37:41.030] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:37:41.050] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/shrine_n_scene__shrine_n_room_0Background_007B10.png
+[20:37:41.050]  
+[20:37:41.050]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:37:41.050]  
+[20:37:41.050] 🎬 Processing file 29/35
+[20:37:41.050] 🎬 Processing image: shrine_n_scene__shrine_n_room_0Background_02D310.png
+[20:37:41.050] ℹ️   Requested output format: png
+[20:37:41.055] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:37:41.055] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:37:41.055] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:37:41.060]  
+[20:37:41.060] 🎬 Starting upscaling generation...
+[20:37:41.060] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:37:41.060] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:37:41.060]  
+[20:37:41.060]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:37:41.091] 🎨 Encoding batch 1/1
+[20:37:41.092] 📹   Sequence of 1 frames
+[20:37:42.001]  
+[20:37:42.001]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:37:44.554] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:37:49.753]  
+[20:37:49.753]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:37:49.753] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:37:49.784] 🎨 Decoding batch 1/1
+[20:37:49.785] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:37:51.825]  
+[20:37:51.825]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:37:51.825] 📹 Post-processing batch 1/1
+[20:37:51.828] 📹   Applying wavelet color reconstruction
+[20:37:51.833] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:37:51.855] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/shrine_n_scene__shrine_n_room_0Background_02D310.png
+[20:37:51.855]  
+[20:37:51.855]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:37:51.855]  
+[20:37:51.855] 🎬 Processing file 30/35
+[20:37:51.855] 🎬 Processing image: shrine_r_scene__shrine_r_room_0Background_007AF0.png
+[20:37:51.855] ℹ️   Requested output format: png
+[20:37:51.858] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:37:51.858] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:37:51.858] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:37:51.861]  
+[20:37:51.861] 🎬 Starting upscaling generation...
+[20:37:51.861] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:37:51.861] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:37:51.861]  
+[20:37:51.861]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:37:51.891] 🎨 Encoding batch 1/1
+[20:37:51.892] 📹   Sequence of 1 frames
+[20:37:52.758]  
+[20:37:52.758]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:37:55.649] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]
+[20:38:00.953]  
+[20:38:00.953]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:38:00.953] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:38:00.985] 🎨 Decoding batch 1/1
+[20:38:00.985] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:38:03.031]  
+[20:38:03.031]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:38:03.031] 📹 Post-processing batch 1/1
+[20:38:03.035] 📹   Applying wavelet color reconstruction
+[20:38:03.039] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:38:03.062] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/shrine_r_scene__shrine_r_room_0Background_007AF0.png
+[20:38:03.062]  
+[20:38:03.062]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:38:03.062]  
+[20:38:03.062] 🎬 Processing file 31/35
+[20:38:03.062] 🎬 Processing image: shrine_r_scene__shrine_r_room_0Background_02D2F0.png
+[20:38:03.062] ℹ️   Requested output format: png
+[20:38:03.065] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:38:03.065] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:38:03.065] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:38:03.070]  
+[20:38:03.070] 🎬 Starting upscaling generation...
+[20:38:03.070] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:38:03.070] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:38:03.070]  
+[20:38:03.070]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:38:03.101] 🎨 Encoding batch 1/1
+[20:38:03.101] 📹   Sequence of 1 frames
+[20:38:03.946]  
+[20:38:03.946]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:38:06.437] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]
+[20:38:11.423]  
+[20:38:11.423]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:38:11.423] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:38:11.455] 🎨 Decoding batch 1/1
+[20:38:11.456] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:38:13.509]  
+[20:38:13.509]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:38:13.509] 📹 Post-processing batch 1/1
+[20:38:13.512] 📹   Applying wavelet color reconstruction
+[20:38:13.516] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:38:13.539] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/shrine_r_scene__shrine_r_room_0Background_02D2F0.png
+[20:38:13.539]  
+[20:38:13.539]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:38:13.539]  
+[20:38:13.539] 🎬 Processing file 32/35
+[20:38:13.539] 🎬 Processing image: shrine_scene__shrine_room_0Background_007AF0.png
+[20:38:13.539] ℹ️   Requested output format: png
+[20:38:13.542] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:38:13.542] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:38:13.542] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:38:13.546]  
+[20:38:13.546] 🎬 Starting upscaling generation...
+[20:38:13.546] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:38:13.546] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:38:13.546]  
+[20:38:13.546]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:38:13.576] 🎨 Encoding batch 1/1
+[20:38:13.576] 📹   Sequence of 1 frames
+[20:38:14.419]  
+[20:38:14.419]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:38:16.777] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+[20:38:21.618]  
+[20:38:21.618]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:38:21.618] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:38:21.651] 🎨 Decoding batch 1/1
+[20:38:21.652] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:38:23.685]  
+[20:38:23.685]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:38:23.685] 📹 Post-processing batch 1/1
+[20:38:23.688] 📹   Applying wavelet color reconstruction
+[20:38:23.693] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:38:23.718] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/shrine_scene__shrine_room_0Background_007AF0.png
+[20:38:23.718]  
+[20:38:23.718]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:38:23.718]  
+[20:38:23.718] 🎬 Processing file 33/35
+[20:38:23.718] 🎬 Processing image: shrine_scene__shrine_room_0Background_02D2F0.png
+[20:38:23.718] ℹ️   Requested output format: png
+[20:38:23.721] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:38:23.721] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:38:23.721] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:38:23.725]  
+[20:38:23.725] 🎬 Starting upscaling generation...
+[20:38:23.725] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:38:23.725] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:38:23.725]  
+[20:38:23.725]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:38:23.755] 🎨 Encoding batch 1/1
+[20:38:23.756] 📹   Sequence of 1 frames
+[20:38:24.598]  
+[20:38:24.598]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:38:26.839] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:38:31.457]  
+[20:38:31.457]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:38:31.457] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:38:31.488] 🎨 Decoding batch 1/1
+[20:38:31.489] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:38:33.538]  
+[20:38:33.538]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:38:33.538] 📹 Post-processing batch 1/1
+[20:38:33.542] 📹   Applying wavelet color reconstruction
+[20:38:33.547] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:38:33.574] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/shrine_scene__shrine_room_0Background_02D2F0.png
+[20:38:33.574]  
+[20:38:33.574]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:38:33.574]  
+[20:38:33.574] 🎬 Processing file 34/35
+[20:38:33.574] 🎬 Processing image: tent_scene__tent_room_0Background_00DEA0.png
+[20:38:33.574] ℹ️   Requested output format: png
+[20:38:33.577] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:38:33.577] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:38:33.577] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:38:33.583]  
+[20:38:33.583] 🎬 Starting upscaling generation...
+[20:38:33.583] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:38:33.583] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:38:33.583]  
+[20:38:33.583]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:38:33.613] 🎨 Encoding batch 1/1
+[20:38:33.614] 📹   Sequence of 1 frames
+[20:38:34.457]  
+[20:38:34.457]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:38:36.299] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]
+[20:38:40.865]  
+[20:38:40.865]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:38:40.865] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:38:40.897] 🎨 Decoding batch 1/1
+[20:38:40.898] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:38:42.998]  
+[20:38:42.998]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:38:42.998] 📹 Post-processing batch 1/1
+[20:38:43.000] 📹   Applying wavelet color reconstruction
+[20:38:43.005] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:38:43.028] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/tent_scene__tent_room_0Background_00DEA0.png
+[20:38:43.028]  
+[20:38:43.028]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:38:43.028]  
+[20:38:43.028] 🎬 Processing file 35/35
+[20:38:43.029] 🎬 Processing image: zoora_scene__zoora_room_0Background_0009E0.png
+[20:38:43.029] ℹ️   Requested output format: png
+[20:38:43.031] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:38:43.031] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:38:43.032] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:38:43.036]  
+[20:38:43.036] 🎬 Starting upscaling generation...
+[20:38:43.036] 🎬   Input: 1 frame, 320x240px → Output: 1280x960px (shortest edge: 960px)
+[20:38:43.036] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:38:43.036]  
+[20:38:43.036]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:38:43.066] 🎨 Encoding batch 1/1
+[20:38:43.067] 📹   Sequence of 1 frames
+[20:38:43.923]  
+[20:38:43.923]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:38:45.879] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]EulerSampler: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+[20:38:50.357]  
+[20:38:50.357]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:38:50.357] 🔧 Pre-allocating output tensor: 1 frames, 1280x960px, RGB (0.01GB)
+[20:38:50.389] 🎨 Decoding batch 1/1
+[20:38:50.390] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:38:52.501]  
+[20:38:52.501]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:38:52.501] 📹 Post-processing batch 1/1
+[20:38:52.505] 📹   Applying wavelet color reconstruction
+[20:38:52.510] 🎬 Output assembled: 1 frames, Resolution: 1280x960px, Channels: RGB
+[20:38:52.533] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_fixed/zoora_scene__zoora_room_0Background_0009E0.png
+[20:38:52.533]  
+[20:38:52.533] ✅ All upscaling processes completed successfully in 364.61s
+[20:38:52.533] ⚡ Average FPS: 0.10 frames/sec
+[20:38:52.533] 🧹 Process 45729 terminating - VRAM will be automatically freed
+[20:38:52.533]  
+[20:38:52.533]  ────────────────────────
+[20:38:52.533] 💬 Questions? Updates? Watch, star & sponsor if you can!
+[20:38:52.533] 🎬 https://www.youtube.com/@AInVFX
+[20:38:52.533] ⭐💝 https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler
+[W1210 20:38:53.987336175 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+=== [1/3] Finished Fixed 35 at Thu Dec 10 08:38:54 PM MST 2026 ===
+=== [2/3] Starting VR 506x249 (18 strips -> 2024x996) at Thu Dec 10 08:38:54 PM MST 2026 ===
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+📊 Initial CUDA memory: 23.92GB free / 23.98GB total
+⚠️  SeedVR2 optimizations check: SageAttention ❌ | Flash Attention ❌ | Triton ✅
+💡 Optional: pip install sageattention flash-attn
+/var/home/okijohnr/Projects/oot-hd-backgrounds/seedvr2_cli/src/common/config.py:25: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver("eval", eval)
+ 
+ 
+   ███████╗███████╗███████╗██████╗ ██╗   ██╗██████╗     ██████╗       ███████╗
+   ██╔════╝██╔════╝██╔════╝██╔══██╗██║   ██║██╔══██╗    ╚════██╗      ██╔════╝
+   ███████╗█████╗  █████╗  ██║  ██║██║   ██║██████╔╝     █████╔╝      ███████╗
+   ╚════██║██╔══╝  ██╔══╝  ██║  ██║╚██╗ ██╔╝██╔══██╗    ██╔═══╝       ╚════██║
+   ███████║███████╗███████╗██████╔╝ ╚████╔╝ ██║  ██║    ███████╗  ██╗ ███████║
+   ╚══════╝╚══════╝╚══════╝╚═════╝   ╚═══╝  ╚═╝  ╚═╝    ╚══════╝  ╚═╝ ╚══════╝
+   💻 CLI · v2.5.24                           © ByteDance Seed · NumZ · AInVFX
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 
+[20:39:03.021] 💾 VAE caching enabled: Using default system memory (CPU) for offload. Set --vae_offload_device explicitly to use a different device.
+[20:39:03.022] 📂 Found 18 media files to process
+[20:39:03.022] 🎬 Processing file 1/18
+[20:39:03.022] 🎬 Processing image: vr_ALVR_static_p12.png
+[20:39:03.022] ℹ️   Requested output format: png
+[20:39:03.026] 🏃 Creating new runner: DiT=seedvr2_ema_7b_sharp_fp16.safetensors, VAE=ema_vae_fp16.safetensors
+[20:39:03.036] 🚀 Creating DiT model structure on meta device
+[20:39:03.132] 🎨 Creating VAE model structure on meta device
+[20:39:03.178]  
+[20:39:03.178] 🎬 Starting upscaling generation...
+[20:39:03.178] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:39:03.178] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:39:03.178]  
+[20:39:03.178]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:39:03.178] 🎨 Materializing VAE weights to CPU (offload device): ./models/SEEDVR2/ema_vae_fp16.safetensors
+[20:39:03.255] 💾 VAE model cached in memory (node cli_vae): ema_vae_fp16.safetensors
+[20:39:03.323] 🎨 Encoding batch 1/1
+[20:39:03.330] 📹   Sequence of 1 frames
+[20:39:03.360] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+/var/home/okijohnr/Projects/oot-hd-backgrounds/.venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py:2755: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:338.)
+  hidden_states = F.scaled_dot_product_attention(
+[20:39:28.347]  
+[20:39:28.347]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:39:28.347] 🚀 Materializing DiT weights to CPU (offload device): ./models/SEEDVR2/seedvr2_ema_7b_sharp_fp16.safetensors
+[20:39:29.033] 💾 DiT model cached in memory (node cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:39:29.033] 💾 Runner template cached in memory: nodes cli_dit+cli_vae
+[20:39:38.263] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]/var/home/okijohnr/Projects/oot-hd-backgrounds/seedvr2_cli/src/models/dit_7b/attention.py:53: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:287.)
+  output_i = F.scaled_dot_product_attention(
+EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.84s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.84s/it]
+[20:39:45.143]  
+[20:39:45.143]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:39:45.143] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:39:45.174] 🎨 Decoding batch 1/1
+[20:39:45.175] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:40:29.980]  
+[20:40:29.980]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:40:29.980] 📹 Post-processing batch 1/1
+[20:40:29.988] 📹   Applying wavelet color reconstruction
+[20:40:30.305] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:40:30.348] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_ALVR_static_p12.png
+[20:40:30.348]  
+[20:40:30.348]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:40:30.348]  
+[20:40:30.348] 🎬 Processing file 2/18
+[20:40:30.348] 🎬 Processing image: vr_DGVR_static_p12.png
+[20:40:30.348] ℹ️   Requested output format: png
+[20:40:30.351] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:40:30.351] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:40:30.352] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:40:30.357]  
+[20:40:30.357] 🎬 Starting upscaling generation...
+[20:40:30.357] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:40:30.357] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:40:30.357]  
+[20:40:30.357]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:40:30.395] 🎨 Encoding batch 1/1
+[20:40:30.395] 📹   Sequence of 1 frames
+[20:40:30.396] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:40:32.142]  
+[20:40:32.142]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:40:35.251] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.70s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.70s/it]
+[20:40:41.965]  
+[20:40:41.965]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:40:41.965] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:40:41.998] 🎨 Decoding batch 1/1
+[20:40:41.998] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:40:45.735]  
+[20:40:45.735]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:40:45.735] 📹 Post-processing batch 1/1
+[20:40:45.740] 📹   Applying wavelet color reconstruction
+[20:40:45.747] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:40:45.788] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_DGVR_static_p12.png
+[20:40:45.788]  
+[20:40:45.788]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:40:45.788]  
+[20:40:45.788] 🎬 Processing file 3/18
+[20:40:45.788] 🎬 Processing image: vr_FCVR_static_p12.png
+[20:40:45.788] ℹ️   Requested output format: png
+[20:40:45.822] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:40:45.822] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:40:45.822] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:40:45.829]  
+[20:40:45.829] 🎬 Starting upscaling generation...
+[20:40:45.829] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:40:45.829] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:40:45.829]  
+[20:40:45.829]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:40:45.861] 🎨 Encoding batch 1/1
+[20:40:45.861] 📹   Sequence of 1 frames
+[20:40:45.862] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:40:47.510]  
+[20:40:47.510]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:40:50.834] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.72s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.72s/it]
+[20:40:57.246]  
+[20:40:57.246]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:40:57.246] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:40:57.278] 🎨 Decoding batch 1/1
+[20:40:57.278] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:01.019]  
+[20:41:01.019]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:41:01.019] 📹 Post-processing batch 1/1
+[20:41:01.024] 📹   Applying wavelet color reconstruction
+[20:41:01.031] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:41:01.072] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_FCVR_static_p12.png
+[20:41:01.072]  
+[20:41:01.072]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:41:01.072]  
+[20:41:01.072] 🎬 Processing file 4/18
+[20:41:01.072] 🎬 Processing image: vr_GLVR_static_p12.png
+[20:41:01.072] ℹ️   Requested output format: png
+[20:41:01.078] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:41:01.078] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:41:01.078] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:41:01.086]  
+[20:41:01.087] 🎬 Starting upscaling generation...
+[20:41:01.087] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:41:01.087] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:41:01.087]  
+[20:41:01.087]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:41:01.118] 🎨 Encoding batch 1/1
+[20:41:01.119] 📹   Sequence of 1 frames
+[20:41:01.120] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:02.765]  
+[20:41:02.765]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:41:05.078] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]
+[20:41:11.258]  
+[20:41:11.258]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:41:11.258] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:41:11.289] 🎨 Decoding batch 1/1
+[20:41:11.290] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:14.953]  
+[20:41:14.953]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:41:14.953] 📹 Post-processing batch 1/1
+[20:41:14.957] 📹   Applying wavelet color reconstruction
+[20:41:14.964] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:41:15.002] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_GLVR_static_p12.png
+[20:41:15.002]  
+[20:41:15.002]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:41:15.002]  
+[20:41:15.002] 🎬 Processing file 5/18
+[20:41:15.002] 🎬 Processing image: vr_K3VR_static_p12.png
+[20:41:15.002] ℹ️   Requested output format: png
+[20:41:15.008] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:41:15.008] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:41:15.008] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:41:15.014]  
+[20:41:15.014] 🎬 Starting upscaling generation...
+[20:41:15.014] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:41:15.014] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:41:15.014]  
+[20:41:15.014]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:41:15.046] 🎨 Encoding batch 1/1
+[20:41:15.047] 📹   Sequence of 1 frames
+[20:41:15.048] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:16.724]  
+[20:41:16.724]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:41:18.840] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]
+[20:41:24.877]  
+[20:41:24.877]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:41:24.877] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:41:24.910] 🎨 Decoding batch 1/1
+[20:41:24.910] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:28.775]  
+[20:41:28.775]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:41:28.775] 📹 Post-processing batch 1/1
+[20:41:28.779] 📹   Applying wavelet color reconstruction
+[20:41:28.786] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:41:28.828] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_K3VR_static_p12.png
+[20:41:28.828]  
+[20:41:28.828]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:41:28.828]  
+[20:41:28.828] 🎬 Processing file 6/18
+[20:41:28.828] 🎬 Processing image: vr_K3VR_static_p23.png
+[20:41:28.828] ℹ️   Requested output format: png
+[20:41:28.831] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:41:28.831] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:41:28.831] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:41:28.838]  
+[20:41:28.838] 🎬 Starting upscaling generation...
+[20:41:28.838] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:41:28.838] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:41:28.838]  
+[20:41:28.838]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:41:28.871] 🎨 Encoding batch 1/1
+[20:41:28.871] 📹   Sequence of 1 frames
+[20:41:28.873] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:30.548]  
+[20:41:30.548]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:41:32.576] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.70s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.70s/it]
+[20:41:38.526]  
+[20:41:38.526]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:41:38.526] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:41:38.560] 🎨 Decoding batch 1/1
+[20:41:38.560] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:42.431]  
+[20:41:42.431]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:41:42.431] 📹 Post-processing batch 1/1
+[20:41:42.436] 📹   Applying wavelet color reconstruction
+[20:41:42.444] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:41:42.481] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_K3VR_static_p23.png
+[20:41:42.481]  
+[20:41:42.481]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:41:42.481]  
+[20:41:42.481] 🎬 Processing file 7/18
+[20:41:42.481] 🎬 Processing image: vr_K4VR_static_p12.png
+[20:41:42.481] ℹ️   Requested output format: png
+[20:41:42.504] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:41:42.504] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:41:42.505] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:41:42.510]  
+[20:41:42.510] 🎬 Starting upscaling generation...
+[20:41:42.510] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:41:42.510] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:41:42.510]  
+[20:41:42.510]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:41:42.543] 🎨 Encoding batch 1/1
+[20:41:42.543] 📹   Sequence of 1 frames
+[20:41:42.544] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:44.214]  
+[20:41:44.214]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:41:46.208] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.69s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.69s/it]
+[20:41:51.974]  
+[20:41:51.974]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:41:51.974] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:41:52.008] 🎨 Decoding batch 1/1
+[20:41:52.008] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:55.883]  
+[20:41:55.883]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:41:55.883] 📹 Post-processing batch 1/1
+[20:41:55.889] 📹   Applying wavelet color reconstruction
+[20:41:55.897] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:41:55.936] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_K4VR_static_p12.png
+[20:41:55.936]  
+[20:41:55.936]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:41:55.936]  
+[20:41:55.936] 🎬 Processing file 8/18
+[20:41:55.936] 🎬 Processing image: vr_K4VR_static_p23.png
+[20:41:55.936] ℹ️   Requested output format: png
+[20:41:55.941] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:41:55.941] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:41:55.941] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:41:55.947]  
+[20:41:55.947] 🎬 Starting upscaling generation...
+[20:41:55.947] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:41:55.947] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:41:55.947]  
+[20:41:55.947]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:41:55.978] 🎨 Encoding batch 1/1
+[20:41:55.979] 📹   Sequence of 1 frames
+[20:41:55.980] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:41:57.650]  
+[20:41:57.650]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:41:59.529] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.76s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.76s/it]
+[20:42:05.210]  
+[20:42:05.210]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:42:05.210] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:42:05.243] 🎨 Decoding batch 1/1
+[20:42:05.243] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:09.094]  
+[20:42:09.094]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:42:09.094] 📹 Post-processing batch 1/1
+[20:42:09.098] 📹   Applying wavelet color reconstruction
+[20:42:09.105] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:42:09.144] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_K4VR_static_p23.png
+[20:42:09.144]  
+[20:42:09.144]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:42:09.144]  
+[20:42:09.144] 🎬 Processing file 9/18
+[20:42:09.144] 🎬 Processing image: vr_K5VR_static_p12.png
+[20:42:09.144] ℹ️   Requested output format: png
+[20:42:09.150] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:42:09.150] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:42:09.150] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:42:09.158]  
+[20:42:09.158] 🎬 Starting upscaling generation...
+[20:42:09.158] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:42:09.158] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:42:09.158]  
+[20:42:09.158]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:42:09.193] 🎨 Encoding batch 1/1
+[20:42:09.193] 📹   Sequence of 1 frames
+[20:42:09.195] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:10.869]  
+[20:42:10.869]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:42:12.657] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.71s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.71s/it]
+[20:42:18.131]  
+[20:42:18.131]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:42:18.131] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:42:18.162] 🎨 Decoding batch 1/1
+[20:42:18.163] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:21.882]  
+[20:42:21.882]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:42:21.882] 📹 Post-processing batch 1/1
+[20:42:21.886] 📹   Applying wavelet color reconstruction
+[20:42:21.893] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:42:21.932] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_K5VR_static_p12.png
+[20:42:21.932]  
+[20:42:21.932]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:42:21.932]  
+[20:42:21.932] 🎬 Processing file 10/18
+[20:42:21.932] 🎬 Processing image: vr_K5VR_static_p23.png
+[20:42:21.932] ℹ️   Requested output format: png
+[20:42:21.941] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:42:21.941] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:42:21.941] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:42:21.951]  
+[20:42:21.951] 🎬 Starting upscaling generation...
+[20:42:21.951] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:42:21.951] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:42:21.951]  
+[20:42:21.951]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:42:21.984] 🎨 Encoding batch 1/1
+[20:42:21.985] 📹   Sequence of 1 frames
+[20:42:21.986] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:23.667]  
+[20:42:23.667]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:42:25.661] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.70s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.70s/it]
+[20:42:30.905]  
+[20:42:30.905]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:42:30.905] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:42:30.937] 🎨 Decoding batch 1/1
+[20:42:30.938] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:34.687]  
+[20:42:34.687]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:42:34.687] 📹 Post-processing batch 1/1
+[20:42:34.693] 📹   Applying wavelet color reconstruction
+[20:42:34.701] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:42:34.738] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_K5VR_static_p23.png
+[20:42:34.738]  
+[20:42:34.738]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:42:34.738]  
+[20:42:34.738] 🎬 Processing file 11/18
+[20:42:34.738] 🎬 Processing image: vr_KR3VR_static_p12.png
+[20:42:34.738] ℹ️   Requested output format: png
+[20:42:34.743] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:42:34.743] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:42:34.744] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:42:34.750]  
+[20:42:34.750] 🎬 Starting upscaling generation...
+[20:42:34.750] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:42:34.750] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:42:34.750]  
+[20:42:34.750]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:42:34.783] 🎨 Encoding batch 1/1
+[20:42:34.783] 📹   Sequence of 1 frames
+[20:42:34.784] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:36.463]  
+[20:42:36.463]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:42:38.137] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.74s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.74s/it]
+[20:42:43.425]  
+[20:42:43.425]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:42:43.425] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:42:43.458] 🎨 Decoding batch 1/1
+[20:42:43.458] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:47.218]  
+[20:42:47.218]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:42:47.218] 📹 Post-processing batch 1/1
+[20:42:47.222] 📹   Applying wavelet color reconstruction
+[20:42:47.229] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:42:47.269] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_KR3VR_static_p12.png
+[20:42:47.269]  
+[20:42:47.269]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:42:47.269]  
+[20:42:47.269] 🎬 Processing file 12/18
+[20:42:47.269] 🎬 Processing image: vr_KR3VR_static_p23.png
+[20:42:47.269] ℹ️   Requested output format: png
+[20:42:47.302] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:42:47.302] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:42:47.302] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:42:47.311]  
+[20:42:47.311] 🎬 Starting upscaling generation...
+[20:42:47.311] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:42:47.311] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:42:47.311]  
+[20:42:47.311]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:42:47.343] 🎨 Encoding batch 1/1
+[20:42:47.344] 📹   Sequence of 1 frames
+[20:42:47.345] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:49.030]  
+[20:42:49.030]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:42:50.610] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.71s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.71s/it]
+[20:42:55.681]  
+[20:42:55.681]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:42:55.681] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:42:55.713] 🎨 Decoding batch 1/1
+[20:42:55.714] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:42:59.513]  
+[20:42:59.514]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:42:59.514] 📹 Post-processing batch 1/1
+[20:42:59.518] 📹   Applying wavelet color reconstruction
+[20:42:59.525] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:42:59.564] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_KR3VR_static_p23.png
+[20:42:59.564]  
+[20:42:59.564]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:42:59.564]  
+[20:42:59.564] 🎬 Processing file 13/18
+[20:42:59.564] 🎬 Processing image: vr_KSVR_static_p12.png
+[20:42:59.564] ℹ️   Requested output format: png
+[20:42:59.569] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:42:59.569] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:42:59.569] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:42:59.574]  
+[20:42:59.574] 🎬 Starting upscaling generation...
+[20:42:59.574] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:42:59.574] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:42:59.574]  
+[20:42:59.574]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:42:59.607] 🎨 Encoding batch 1/1
+[20:42:59.608] 📹   Sequence of 1 frames
+[20:42:59.609] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:01.287]  
+[20:43:01.287]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:43:02.794] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.76s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.76s/it]
+[20:43:07.777]  
+[20:43:07.777]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:43:07.777] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:43:07.810] 🎨 Decoding batch 1/1
+[20:43:07.811] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:11.508]  
+[20:43:11.508]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:43:11.508] 📹 Post-processing batch 1/1
+[20:43:11.512] 📹   Applying wavelet color reconstruction
+[20:43:11.519] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:43:11.558] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_KSVR_static_p12.png
+[20:43:11.558]  
+[20:43:11.558]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:43:11.558]  
+[20:43:11.558] 🎬 Processing file 14/18
+[20:43:11.558] 🎬 Processing image: vr_NSVR_static_p12.png
+[20:43:11.558] ℹ️   Requested output format: png
+[20:43:11.591] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:43:11.591] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:43:11.592] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:43:11.597]  
+[20:43:11.597] 🎬 Starting upscaling generation...
+[20:43:11.597] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:43:11.597] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:43:11.597]  
+[20:43:11.597]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:43:11.630] 🎨 Encoding batch 1/1
+[20:43:11.630] 📹   Sequence of 1 frames
+[20:43:11.631] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:13.305]  
+[20:43:13.305]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:43:14.979] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.74s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.74s/it]
+[20:43:19.922]  
+[20:43:19.922]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:43:19.922] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:43:19.965] 🎨 Decoding batch 1/1
+[20:43:19.966] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:23.700]  
+[20:43:23.700]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:43:23.700] 📹 Post-processing batch 1/1
+[20:43:23.703] 📹   Applying wavelet color reconstruction
+[20:43:23.711] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:43:23.747] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_NSVR_static_p12.png
+[20:43:23.747]  
+[20:43:23.747]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:43:23.747]  
+[20:43:23.747] 🎬 Processing file 15/18
+[20:43:23.747] 🎬 Processing image: vr_SP1a_static_p12.png
+[20:43:23.747] ℹ️   Requested output format: png
+[20:43:23.750] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:43:23.750] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:43:23.750] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:43:23.756]  
+[20:43:23.756] 🎬 Starting upscaling generation...
+[20:43:23.756] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:43:23.756] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:43:23.756]  
+[20:43:23.756]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:43:23.789] 🎨 Encoding batch 1/1
+[20:43:23.789] 📹   Sequence of 1 frames
+[20:43:23.790] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:25.470]  
+[20:43:25.470]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:43:27.206] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.75s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.75s/it]
+[20:43:32.062]  
+[20:43:32.062]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:43:32.062] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:43:32.095] 🎨 Decoding batch 1/1
+[20:43:32.096] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:35.944]  
+[20:43:35.944]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:43:35.944] 📹 Post-processing batch 1/1
+[20:43:35.948] 📹   Applying wavelet color reconstruction
+[20:43:35.955] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:43:35.992] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_SP1a_static_p12.png
+[20:43:35.992]  
+[20:43:35.992]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:43:35.992]  
+[20:43:35.992] 🎬 Processing file 16/18
+[20:43:35.992] 🎬 Processing image: vr_TTVR_static_p12.png
+[20:43:35.992] ℹ️   Requested output format: png
+[20:43:35.995] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:43:35.995] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:43:35.995] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:43:36.000]  
+[20:43:36.000] 🎬 Starting upscaling generation...
+[20:43:36.000] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:43:36.000] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:43:36.000]  
+[20:43:36.000]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:43:36.034] 🎨 Encoding batch 1/1
+[20:43:36.034] 📹   Sequence of 1 frames
+[20:43:36.035] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:37.712]  
+[20:43:37.712]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:43:39.343] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.73s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.73s/it]
+[20:43:44.098]  
+[20:43:44.098]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:43:44.098] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:43:44.132] 🎨 Decoding batch 1/1
+[20:43:44.132] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:47.982]  
+[20:43:47.982]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:43:47.982] 📹 Post-processing batch 1/1
+[20:43:47.986] 📹   Applying wavelet color reconstruction
+[20:43:47.993] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:43:48.030] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_TTVR_static_p12.png
+[20:43:48.030]  
+[20:43:48.030]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:43:48.030]  
+[20:43:48.030] 🎬 Processing file 17/18
+[20:43:48.031] 🎬 Processing image: vr_TTVR_static_p23.png
+[20:43:48.031] ℹ️   Requested output format: png
+[20:43:48.034] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:43:48.034] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:43:48.034] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:43:48.042]  
+[20:43:48.042] 🎬 Starting upscaling generation...
+[20:43:48.042] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:43:48.042] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:43:48.043]  
+[20:43:48.043]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:43:48.076] 🎨 Encoding batch 1/1
+[20:43:48.076] 📹   Sequence of 1 frames
+[20:43:48.077] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:49.758]  
+[20:43:49.758]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:43:51.053] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.71s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.71s/it]
+[20:43:55.708]  
+[20:43:55.709]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:43:55.709] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:43:55.741] 🎨 Decoding batch 1/1
+[20:43:55.742] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:43:59.622]  
+[20:43:59.622]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:43:59.622] 📹 Post-processing batch 1/1
+[20:43:59.626] 📹   Applying wavelet color reconstruction
+[20:43:59.633] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:43:59.672] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_TTVR_static_p23.png
+[20:43:59.672]  
+[20:43:59.672]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:43:59.672]  
+[20:43:59.672] 🎬 Processing file 18/18
+[20:43:59.672] 🎬 Processing image: vr_ZRVR_static_p12.png
+[20:43:59.672] ℹ️   Requested output format: png
+[20:43:59.674] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:43:59.674] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:43:59.675] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:43:59.683]  
+[20:43:59.683] 🎬 Starting upscaling generation...
+[20:43:59.683] 🎬   Input: 1 frame, 506x249px → Padded: 2032x1008px → Output: 2024x996px (shortest edge: 996px)
+[20:43:59.683] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:43:59.683]  
+[20:43:59.683]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:43:59.717] 🎨 Encoding batch 1/1
+[20:43:59.718] 📹   Sequence of 1 frames
+[20:43:59.719] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:44:01.404]  
+[20:44:01.404]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:44:02.668] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.77s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.77s/it]
+[20:44:07.360]  
+[20:44:07.360]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:44:07.360] 🔧 Pre-allocating output tensor: 1 frames, 2024x996px, RGB (0.01GB)
+[20:44:07.393] 🎨 Decoding batch 1/1
+[20:44:07.393] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:44:11.281]  
+[20:44:11.281]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:44:11.281] 📹 Post-processing batch 1/1
+[20:44:11.285] 📹   Applying wavelet color reconstruction
+[20:44:11.292] 🎬 Output assembled: 1 frames, Resolution: 2024x996px, Channels: RGB
+[20:44:11.331] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_506/vr_ZRVR_static_p12.png
+[20:44:11.331]  
+[20:44:11.331] ✅ All upscaling processes completed successfully in 308.31s
+[20:44:11.331] ⚡ Average FPS: 0.06 frames/sec
+[20:44:11.331] 🧹 Process 70972 terminating - VRAM will be automatically freed
+[20:44:11.331]  
+[20:44:11.331]  ────────────────────────
+[20:44:11.331] 💬 Questions? Updates? Watch, star & sponsor if you can!
+[20:44:11.331] 🎬 https://www.youtube.com/@AInVFX
+[20:44:11.331] ⭐💝 https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler
+[W1210 20:44:12.392501547 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+=== [2/3] Finished VR 506x249 at Thu Dec 10 08:44:13 PM MST 2026 ===
+=== [3/3] Starting VR 570x249 (18 strips -> 2280x996) at Thu Dec 10 08:44:13 PM MST 2026 ===
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+/opt/amdgpu/share/libdrm/amdgpu.ids: No such file or directory
+📊 Initial CUDA memory: 23.91GB free / 23.98GB total
+⚠️  SeedVR2 optimizations check: SageAttention ❌ | Flash Attention ❌ | Triton ✅
+💡 Optional: pip install sageattention flash-attn
+/var/home/okijohnr/Projects/oot-hd-backgrounds/seedvr2_cli/src/common/config.py:25: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver("eval", eval)
+ 
+ 
+   ███████╗███████╗███████╗██████╗ ██╗   ██╗██████╗     ██████╗       ███████╗
+   ██╔════╝██╔════╝██╔════╝██╔══██╗██║   ██║██╔══██╗    ╚════██╗      ██╔════╝
+   ███████╗█████╗  █████╗  ██║  ██║██║   ██║██████╔╝     █████╔╝      ███████╗
+   ╚════██║██╔══╝  ██╔══╝  ██║  ██║╚██╗ ██╔╝██╔══██╗    ██╔═══╝       ╚════██║
+   ███████║███████╗███████╗██████╔╝ ╚████╔╝ ██║  ██║    ███████╗  ██╗ ███████║
+   ╚══════╝╚══════╝╚══════╝╚═════╝   ╚═══╝  ╚═╝  ╚═╝    ╚══════╝  ╚═╝ ╚══════╝
+   💻 CLI · v2.5.24                           © ByteDance Seed · NumZ · AInVFX
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 
+[20:44:21.550] 💾 VAE caching enabled: Using default system memory (CPU) for offload. Set --vae_offload_device explicitly to use a different device.
+[20:44:21.550] 📂 Found 18 media files to process
+[20:44:21.550] 🎬 Processing file 1/18
+[20:44:21.550] 🎬 Processing image: vr_IPVR_static_p12.png
+[20:44:21.550] ℹ️   Requested output format: png
+[20:44:21.554] 🏃 Creating new runner: DiT=seedvr2_ema_7b_sharp_fp16.safetensors, VAE=ema_vae_fp16.safetensors
+[20:44:21.564] 🚀 Creating DiT model structure on meta device
+[20:44:21.653] 🎨 Creating VAE model structure on meta device
+[20:44:21.696]  
+[20:44:21.696] 🎬 Starting upscaling generation...
+[20:44:21.696] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:44:21.696] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:44:21.696]  
+[20:44:21.696]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:44:21.696] 🎨 Materializing VAE weights to CPU (offload device): ./models/SEEDVR2/ema_vae_fp16.safetensors
+[20:44:21.807] 💾 VAE model cached in memory (node cli_vae): ema_vae_fp16.safetensors
+[20:44:21.875] 🎨 Encoding batch 1/1
+[20:44:21.883] 📹   Sequence of 1 frames
+[20:44:21.913] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+/var/home/okijohnr/Projects/oot-hd-backgrounds/.venv/lib/python3.12/site-packages/diffusers/models/attention_processor.py:2755: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:338.)
+  hidden_states = F.scaled_dot_product_attention(
+[20:44:24.088]  
+[20:44:24.088]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:44:24.088] 🚀 Materializing DiT weights to CPU (offload device): ./models/SEEDVR2/seedvr2_ema_7b_sharp_fp16.safetensors
+[20:44:24.725] 💾 DiT model cached in memory (node cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:44:24.725] 💾 Runner template cached in memory: nodes cli_dit+cli_vae
+[20:44:35.929] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]/var/home/okijohnr/Projects/oot-hd-backgrounds/seedvr2_cli/src/models/dit_7b/attention.py:53: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:287.)
+  output_i = F.scaled_dot_product_attention(
+EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.14s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.14s/it]
+[20:44:43.313]  
+[20:44:43.313]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:44:43.313] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:44:43.345] 🎨 Decoding batch 1/1
+[20:44:43.345] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:44:47.760]  
+[20:44:47.760]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:44:47.760] 📹 Post-processing batch 1/1
+[20:44:47.766] 📹   Applying wavelet color reconstruction
+[20:44:47.792] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:44:47.844] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_IPVR_static_p12.png
+[20:44:47.844]  
+[20:44:47.844]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:44:47.844]  
+[20:44:47.844] 🎬 Processing file 2/18
+[20:44:47.844] 🎬 Processing image: vr_IPVR_static_p34.png
+[20:44:47.844] ℹ️   Requested output format: png
+[20:44:47.847] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:44:47.847] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:44:47.848] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:44:47.854]  
+[20:44:47.854] 🎬 Starting upscaling generation...
+[20:44:47.854] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:44:47.854] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:44:47.854]  
+[20:44:47.854]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:44:47.892] 🎨 Encoding batch 1/1
+[20:44:47.892] 📹   Sequence of 1 frames
+[20:44:47.894] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:44:50.046]  
+[20:44:50.046]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:44:53.740] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.03s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.03s/it]
+[20:45:00.845]  
+[20:45:00.845]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:45:00.845] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:45:00.878] 🎨 Decoding batch 1/1
+[20:45:00.878] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:05.001]  
+[20:45:05.001]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:45:05.001] 📹 Post-processing batch 1/1
+[20:45:05.008] 📹   Applying wavelet color reconstruction
+[20:45:05.017] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:45:05.063] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_IPVR_static_p34.png
+[20:45:05.063]  
+[20:45:05.063]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:45:05.063]  
+[20:45:05.063] 🎬 Processing file 3/18
+[20:45:05.063] 🎬 Processing image: vr_KHVR_static_p12.png
+[20:45:05.063] ℹ️   Requested output format: png
+[20:45:05.066] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:45:05.066] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:45:05.066] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:45:05.075]  
+[20:45:05.075] 🎬 Starting upscaling generation...
+[20:45:05.075] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:45:05.075] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:45:05.075]  
+[20:45:05.075]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:45:05.109] 🎨 Encoding batch 1/1
+[20:45:05.109] 📹   Sequence of 1 frames
+[20:45:05.110] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:06.956]  
+[20:45:06.956]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:45:10.274] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.05s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.05s/it]
+[20:45:17.093]  
+[20:45:17.093]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:45:17.093] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:45:17.125] 🎨 Decoding batch 1/1
+[20:45:17.125] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:21.398]  
+[20:45:21.398]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:45:21.398] 📹 Post-processing batch 1/1
+[20:45:21.403] 📹   Applying wavelet color reconstruction
+[20:45:21.412] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:45:21.458] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_KHVR_static_p12.png
+[20:45:21.458]  
+[20:45:21.458]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:45:21.458]  
+[20:45:21.458] 🎬 Processing file 4/18
+[20:45:21.458] 🎬 Processing image: vr_KHVR_static_p34.png
+[20:45:21.458] ℹ️   Requested output format: png
+[20:45:21.462] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:45:21.462] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:45:21.463] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:45:21.469]  
+[20:45:21.469] 🎬 Starting upscaling generation...
+[20:45:21.469] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:45:21.469] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:45:21.469]  
+[20:45:21.469]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:45:21.501] 🎨 Encoding batch 1/1
+[20:45:21.502] 📹   Sequence of 1 frames
+[20:45:21.503] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:23.361]  
+[20:45:23.361]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:45:26.146] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  3.00s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  3.00s/it]
+[20:45:32.703]  
+[20:45:32.703]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:45:32.703] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:45:32.736] 🎨 Decoding batch 1/1
+[20:45:32.736] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:36.897]  
+[20:45:36.897]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:45:36.897] 📹 Post-processing batch 1/1
+[20:45:36.902] 📹   Applying wavelet color reconstruction
+[20:45:36.912] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:45:36.955] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_KHVR_static_p34.png
+[20:45:36.955]  
+[20:45:36.955]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:45:36.955]  
+[20:45:36.955] 🎬 Processing file 5/18
+[20:45:36.956] 🎬 Processing image: vr_KKRVR_static_p12.png
+[20:45:36.956] ℹ️   Requested output format: png
+[20:45:36.959] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:45:36.959] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:45:36.959] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:45:36.965]  
+[20:45:36.965] 🎬 Starting upscaling generation...
+[20:45:36.965] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:45:36.965] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:45:36.965]  
+[20:45:36.965]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:45:36.998] 🎨 Encoding batch 1/1
+[20:45:36.999] 📹   Sequence of 1 frames
+[20:45:37.000] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:38.847]  
+[20:45:38.847]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:45:41.135] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.02s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.02s/it]
+[20:45:47.580]  
+[20:45:47.580]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:45:47.580] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:45:47.611] 🎨 Decoding batch 1/1
+[20:45:47.612] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:51.775]  
+[20:45:51.775]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:45:51.775] 📹 Post-processing batch 1/1
+[20:45:51.779] 📹   Applying wavelet color reconstruction
+[20:45:51.788] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:45:51.834] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_KKRVR_static_p12.png
+[20:45:51.834]  
+[20:45:51.834]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:45:51.834]  
+[20:45:51.834] 🎬 Processing file 6/18
+[20:45:51.834] 🎬 Processing image: vr_KKRVR_static_p34.png
+[20:45:51.834] ℹ️   Requested output format: png
+[20:45:51.837] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:45:51.837] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:45:51.838] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:45:51.844]  
+[20:45:51.844] 🎬 Starting upscaling generation...
+[20:45:51.845] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:45:51.845] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:45:51.845]  
+[20:45:51.845]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:45:51.877] 🎨 Encoding batch 1/1
+[20:45:51.878] 📹   Sequence of 1 frames
+[20:45:51.879] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:45:53.724]  
+[20:45:53.724]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:45:55.798] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.98s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.98s/it]
+[20:46:02.060]  
+[20:46:02.060]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:46:02.060] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:46:02.092] 🎨 Decoding batch 1/1
+[20:46:02.093] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:06.323]  
+[20:46:06.323]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:46:06.323] 📹 Post-processing batch 1/1
+[20:46:06.328] 📹   Applying wavelet color reconstruction
+[20:46:06.338] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:46:06.381] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_KKRVR_static_p34.png
+[20:46:06.381]  
+[20:46:06.381]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:46:06.381]  
+[20:46:06.381] 🎬 Processing file 7/18
+[20:46:06.381] 🎬 Processing image: vr_LBVR_static_p12.png
+[20:46:06.381] ℹ️   Requested output format: png
+[20:46:06.384] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:46:06.384] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:46:06.384] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:46:06.394]  
+[20:46:06.394] 🎬 Starting upscaling generation...
+[20:46:06.394] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:46:06.394] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:46:06.394]  
+[20:46:06.394]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:46:06.426] 🎨 Encoding batch 1/1
+[20:46:06.427] 📹   Sequence of 1 frames
+[20:46:06.428] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:08.266]  
+[20:46:08.266]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:46:10.265] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.98s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.98s/it]
+[20:46:16.402]  
+[20:46:16.402]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:46:16.402] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:46:16.435] 🎨 Decoding batch 1/1
+[20:46:16.436] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:20.680]  
+[20:46:20.680]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:46:20.680] 📹 Post-processing batch 1/1
+[20:46:20.686] 📹   Applying wavelet color reconstruction
+[20:46:20.694] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:46:20.738] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_LBVR_static_p12.png
+[20:46:20.738]  
+[20:46:20.738]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:46:20.738]  
+[20:46:20.738] 🎬 Processing file 8/18
+[20:46:20.738] 🎬 Processing image: vr_LBVR_static_p34.png
+[20:46:20.738] ℹ️   Requested output format: png
+[20:46:20.741] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:46:20.741] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:46:20.742] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:46:20.748]  
+[20:46:20.748] 🎬 Starting upscaling generation...
+[20:46:20.748] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:46:20.748] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:46:20.748]  
+[20:46:20.748]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:46:20.780] 🎨 Encoding batch 1/1
+[20:46:20.781] 📹   Sequence of 1 frames
+[20:46:20.782] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:22.629]  
+[20:46:22.629]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:46:24.942] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.00s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.00s/it]
+[20:46:30.891]  
+[20:46:30.891]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:46:30.891] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:46:30.922] 🎨 Decoding batch 1/1
+[20:46:30.923] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:35.039]  
+[20:46:35.039]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:46:35.039] 📹 Post-processing batch 1/1
+[20:46:35.043] 📹   Applying wavelet color reconstruction
+[20:46:35.051] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:46:35.096] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_LBVR_static_p34.png
+[20:46:35.096]  
+[20:46:35.096]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:46:35.096]  
+[20:46:35.096] 🎬 Processing file 9/18
+[20:46:35.096] 🎬 Processing image: vr_LHVR_static_p12.png
+[20:46:35.096] ℹ️   Requested output format: png
+[20:46:35.100] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:46:35.100] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:46:35.100] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:46:35.107]  
+[20:46:35.107] 🎬 Starting upscaling generation...
+[20:46:35.107] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:46:35.107] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:46:35.107]  
+[20:46:35.107]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:46:35.140] 🎨 Encoding batch 1/1
+[20:46:35.140] 📹   Sequence of 1 frames
+[20:46:35.141] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:36.993]  
+[20:46:36.993]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:46:39.358] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.12s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.12s/it]
+[20:46:46.480]  
+[20:46:46.481]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:46:46.481] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:46:46.513] 🎨 Decoding batch 1/1
+[20:46:46.514] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:50.643]  
+[20:46:50.643]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:46:50.643] 📹 Post-processing batch 1/1
+[20:46:50.647] 📹   Applying wavelet color reconstruction
+[20:46:50.655] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:46:50.699] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_LHVR_static_p12.png
+[20:46:50.699]  
+[20:46:50.699]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:46:50.699]  
+[20:46:50.699] 🎬 Processing file 10/18
+[20:46:50.699] 🎬 Processing image: vr_LHVR_static_p34.png
+[20:46:50.699] ℹ️   Requested output format: png
+[20:46:50.703] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:46:50.703] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:46:50.703] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:46:50.712]  
+[20:46:50.712] 🎬 Starting upscaling generation...
+[20:46:50.712] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:46:50.712] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:46:50.712]  
+[20:46:50.712]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:46:50.744] 🎨 Encoding batch 1/1
+[20:46:50.744] 📹   Sequence of 1 frames
+[20:46:50.746] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:46:52.584]  
+[20:46:52.584]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:46:55.332] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.99s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.99s/it]
+[20:47:02.194]  
+[20:47:02.194]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:47:02.194] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:47:02.225] 🎨 Decoding batch 1/1
+[20:47:02.226] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:06.360]  
+[20:47:06.360]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:47:06.360] 📹 Post-processing batch 1/1
+[20:47:06.366] 📹   Applying wavelet color reconstruction
+[20:47:06.376] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:47:06.417] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_LHVR_static_p34.png
+[20:47:06.417]  
+[20:47:06.417]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:47:06.417]  
+[20:47:06.417] 🎬 Processing file 11/18
+[20:47:06.418] 🎬 Processing image: vr_MDVR_static_p12.png
+[20:47:06.418] ℹ️   Requested output format: png
+[20:47:06.421] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:47:06.421] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:47:06.421] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:47:06.429]  
+[20:47:06.429] 🎬 Starting upscaling generation...
+[20:47:06.429] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:47:06.429] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:47:06.429]  
+[20:47:06.429]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:47:06.461] 🎨 Encoding batch 1/1
+[20:47:06.461] 📹   Sequence of 1 frames
+[20:47:06.462] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:08.307]  
+[20:47:08.307]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:47:11.107] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.97s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.97s/it]
+[20:47:17.696]  
+[20:47:17.696]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:47:17.696] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:47:17.728] 🎨 Decoding batch 1/1
+[20:47:17.728] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:21.853]  
+[20:47:21.853]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:47:21.853] 📹 Post-processing batch 1/1
+[20:47:21.857] 📹   Applying wavelet color reconstruction
+[20:47:21.866] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:47:21.912] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_MDVR_static_p12.png
+[20:47:21.912]  
+[20:47:21.912]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:47:21.912]  
+[20:47:21.912] 🎬 Processing file 12/18
+[20:47:21.913] 🎬 Processing image: vr_MDVR_static_p34.png
+[20:47:21.913] ℹ️   Requested output format: png
+[20:47:21.916] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:47:21.916] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:47:21.916] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:47:21.922]  
+[20:47:21.922] 🎬 Starting upscaling generation...
+[20:47:21.922] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:47:21.922] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:47:21.922]  
+[20:47:21.922]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:47:21.954] 🎨 Encoding batch 1/1
+[20:47:21.954] 📹   Sequence of 1 frames
+[20:47:21.956] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:23.795]  
+[20:47:23.795]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:47:26.555] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  3.00s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  3.00s/it]
+[20:47:33.265]  
+[20:47:33.265]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:47:33.265] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:47:33.297] 🎨 Decoding batch 1/1
+[20:47:33.297] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:37.443]  
+[20:47:37.443]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:47:37.443] 📹 Post-processing batch 1/1
+[20:47:37.448] 📹   Applying wavelet color reconstruction
+[20:47:37.456] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:47:37.503] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_MDVR_static_p34.png
+[20:47:37.503]  
+[20:47:37.503]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:47:37.503]  
+[20:47:37.503] 🎬 Processing file 13/18
+[20:47:37.503] 🎬 Processing image: vr_MLVR_static_p12.png
+[20:47:37.503] ℹ️   Requested output format: png
+[20:47:37.507] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:47:37.507] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:47:37.507] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:47:37.513]  
+[20:47:37.513] 🎬 Starting upscaling generation...
+[20:47:37.513] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:47:37.513] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:47:37.513]  
+[20:47:37.513]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:47:37.545] 🎨 Encoding batch 1/1
+[20:47:37.546] 📹   Sequence of 1 frames
+[20:47:37.547] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:39.396]  
+[20:47:39.396]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:47:42.043] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.98s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.98s/it]
+[20:47:48.459]  
+[20:47:48.459]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:47:48.459] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:47:48.493] 🎨 Decoding batch 1/1
+[20:47:48.493] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:52.694]  
+[20:47:52.694]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:47:52.695] 📹 Post-processing batch 1/1
+[20:47:52.699] 📹   Applying wavelet color reconstruction
+[20:47:52.707] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:47:52.752] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_MLVR_static_p12.png
+[20:47:52.752]  
+[20:47:52.752]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:47:52.752]  
+[20:47:52.752] 🎬 Processing file 14/18
+[20:47:52.752] 🎬 Processing image: vr_MLVR_static_p34.png
+[20:47:52.752] ℹ️   Requested output format: png
+[20:47:52.756] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:47:52.756] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:47:52.756] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:47:52.763]  
+[20:47:52.763] 🎬 Starting upscaling generation...
+[20:47:52.763] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:47:52.763] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:47:52.763]  
+[20:47:52.763]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:47:52.796] 🎨 Encoding batch 1/1
+[20:47:52.796] 📹   Sequence of 1 frames
+[20:47:52.798] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:47:54.634]  
+[20:47:54.634]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:47:57.040] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.99s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.99s/it]
+[20:48:03.297]  
+[20:48:03.297]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:48:03.297] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:48:03.329] 🎨 Decoding batch 1/1
+[20:48:03.330] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:07.481]  
+[20:48:07.481]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:48:07.481] 📹 Post-processing batch 1/1
+[20:48:07.485] 📹   Applying wavelet color reconstruction
+[20:48:07.493] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:48:07.538] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_MLVR_static_p34.png
+[20:48:07.538]  
+[20:48:07.538]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:48:07.538]  
+[20:48:07.538] 🎬 Processing file 15/18
+[20:48:07.538] 🎬 Processing image: vr_MNVR_static_p12.png
+[20:48:07.538] ℹ️   Requested output format: png
+[20:48:07.541] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:48:07.541] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:48:07.541] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:48:07.547]  
+[20:48:07.547] 🎬 Starting upscaling generation...
+[20:48:07.547] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:48:07.547] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:48:07.547]  
+[20:48:07.547]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:48:07.579] 🎨 Encoding batch 1/1
+[20:48:07.580] 📹   Sequence of 1 frames
+[20:48:07.581] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:09.430]  
+[20:48:09.430]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:48:12.084] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.02s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.02s/it]
+[20:48:18.388]  
+[20:48:18.388]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:48:18.388] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:48:18.420] 🎨 Decoding batch 1/1
+[20:48:18.421] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:22.591]  
+[20:48:22.591]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:48:22.591] 📹 Post-processing batch 1/1
+[20:48:22.597] 📹   Applying wavelet color reconstruction
+[20:48:22.606] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:48:22.647] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_MNVR_static_p12.png
+[20:48:22.647]  
+[20:48:22.647]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:48:22.647]  
+[20:48:22.647] 🎬 Processing file 16/18
+[20:48:22.647] 🎬 Processing image: vr_MNVR_static_p34.png
+[20:48:22.647] ℹ️   Requested output format: png
+[20:48:22.653] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:48:22.653] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:48:22.653] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:48:22.663]  
+[20:48:22.663] 🎬 Starting upscaling generation...
+[20:48:22.663] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:48:22.663] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:48:22.663]  
+[20:48:22.663]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:48:22.696] 🎨 Encoding batch 1/1
+[20:48:22.696] 📹   Sequence of 1 frames
+[20:48:22.698] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:24.540]  
+[20:48:24.540]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:48:26.927] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.99s/it]EulerSampler: 100%|██████████| 1/1 [00:02<00:00,  2.99s/it]
+[20:48:33.076]  
+[20:48:33.076]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:48:33.076] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:48:33.108] 🎨 Decoding batch 1/1
+[20:48:33.109] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:37.293]  
+[20:48:37.293]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:48:37.293] 📹 Post-processing batch 1/1
+[20:48:37.300] 📹   Applying wavelet color reconstruction
+[20:48:37.309] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:48:37.349] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_MNVR_static_p34.png
+[20:48:37.349]  
+[20:48:37.349]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:48:37.349]  
+[20:48:37.349] 🎬 Processing file 17/18
+[20:48:37.349] 🎬 Processing image: vr_RUVR_static_p12.png
+[20:48:37.349] ℹ️   Requested output format: png
+[20:48:37.353] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:48:37.353] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:48:37.353] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:48:37.360]  
+[20:48:37.360] 🎬 Starting upscaling generation...
+[20:48:37.360] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:48:37.360] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:48:37.360]  
+[20:48:37.360]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:48:37.393] 🎨 Encoding batch 1/1
+[20:48:37.393] 📹   Sequence of 1 frames
+[20:48:37.394] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:39.234]  
+[20:48:39.234]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:48:41.724] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.07s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.07s/it]
+[20:48:47.810]  
+[20:48:47.810]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:48:47.810] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:48:47.843] 🎨 Decoding batch 1/1
+[20:48:47.843] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:52.025]  
+[20:48:52.025]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:48:52.025] 📹 Post-processing batch 1/1
+[20:48:52.031] 📹   Applying wavelet color reconstruction
+[20:48:52.041] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:48:52.085] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_RUVR_static_p12.png
+[20:48:52.086]  
+[20:48:52.086]  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[20:48:52.086]  
+[20:48:52.086] 🎬 Processing file 18/18
+[20:48:52.086] 🎬 Processing image: vr_RUVR_static_p34.png
+[20:48:52.086] ℹ️   Requested output format: png
+[20:48:52.091] ♻️ Reusing cached runner template: nodes cli_dit+cli_vae
+[20:48:52.091] ♻️ Reusing cached DiT (cli_dit): seedvr2_ema_7b_sharp_fp16.safetensors
+[20:48:52.091] ♻️ Reusing cached VAE (cli_vae): ema_vae_fp16.safetensors
+[20:48:52.097]  
+[20:48:52.097] 🎬 Starting upscaling generation...
+[20:48:52.097] 🎬   Input: 1 frame, 570x249px → Padded: 2288x1008px → Output: 2280x996px (shortest edge: 996px)
+[20:48:52.097] 🎬   Batch size: 1, Seed: 42, Channels: RGB
+[20:48:52.097]  
+[20:48:52.097]  ━━━━━━━━ Phase 1: VAE encoding ━━━━━━━━
+[20:48:52.130] 🎨 Encoding batch 1/1
+[20:48:52.130] 📹   Sequence of 1 frames
+[20:48:52.131] 🎨   Using VAE tiled encoding (Tile: (512, 512), Overlap: (64, 64))
+[20:48:53.985]  
+[20:48:53.985]  ━━━━━━━━ Phase 2: DiT upscaling ━━━━━━━━
+[20:48:56.316] 🎬 Upscaling batch 1/1
+EulerSampler:   0%|          | 0/1 [00:00<?, ?it/s]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.05s/it]EulerSampler: 100%|██████████| 1/1 [00:03<00:00,  3.05s/it]
+[20:49:02.485]  
+[20:49:02.485]  ━━━━━━━━ Phase 3: VAE decoding ━━━━━━━━
+[20:49:02.485] 🔧 Pre-allocating output tensor: 1 frames, 2280x996px, RGB (0.01GB)
+[20:49:02.519] 🎨 Decoding batch 1/1
+[20:49:02.520] 🎨   Using VAE tiled decoding (Tile: (512, 512), Overlap: (64, 64))
+[20:49:06.696]  
+[20:49:06.696]  ━━━━━━━━ Phase 4: Post-processing ━━━━━━━━
+[20:49:06.696] 📹 Post-processing batch 1/1
+[20:49:06.701] 📹   Applying wavelet color reconstruction
+[20:49:06.710] 🎬 Output assembled: 1 frames, Resolution: 2280x996px, Channels: RGB
+[20:49:06.755] 📂 Output saved to: /var/home/okijohnr/Projects/oot-hd-backgrounds/batch_out_vr_570/vr_RUVR_static_p34.png
+[20:49:06.755]  
+[20:49:06.755] ✅ All upscaling processes completed successfully in 285.20s
+[20:49:06.755] ⚡ Average FPS: 0.06 frames/sec
+[20:49:06.755] 🧹 Process 75474 terminating - VRAM will be automatically freed
+[20:49:06.755]  
+[20:49:06.755]  ────────────────────────
+[20:49:06.755] 💬 Questions? Updates? Watch, star & sponsor if you can!
+[20:49:06.755] 🎬 https://www.youtube.com/@AInVFX
+[20:49:06.755] ⭐💝 https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler
+[W1210 20:49:08.735208583 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+=== [3/3] Finished VR 570x249 at Thu Dec 10 08:49:09 PM MST 2026 ===

@@ -1,0 +1,162 @@
+[
+  {
+    "rel_path": "scenes/shared/kokiri_shop_scene/kokiri_shop_room_0Background_00B490",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/489121ce-d9ea-44a1-9f3c-43427a9c839c/kokiri_shop_hd_restored_1796949336208.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/kokiri_home_scene/kokiri_home_room_0Background_006430",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/4e1261eb-bbb8-4dbd-a2a7-db862dc3b09a/kokiri_home_room_0background_006430_hd_v2_1796949361476.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/entra_scene/entra_room_0Background_000370",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/04f27a72-4b6a-4670-8188-8ae1ba3d46a6/entra_room_0background_000370_hd_1796949329867.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/shop1_scene/shop1_room_0Background_003FB0",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/870e19c1-2bfc-4ffc-bd76-3fa5119cc020/shop1_room_0background_003fb0_hd_1796949330901.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/market_alley_scene/market_alley_room_0Background_025920",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/0e7984c7-3420-4672-a262-84d32cc52d24/market_alley_room_0background_025920_hd_1796949346825.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/market_alley_scene/market_alley_room_0Background_04B120",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/22f9e3f7-9ba8-4c90-ad60-5e96ce49b726/market_alley_room_0background_04b120_hd_1796949333969.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/entra_n_scene/entra_n_room_0Background_000370",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/0c3f6951-4955-4b3d-a885-dd870ecf9adf/entra_n_000370_hd_restored_1796949331393.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/enrui_scene/enrui_room_0Background_000360",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/dc5776e9-4c21-4c0a-b1b3-02758084b2d7/enrui_room_0background_000360_hd_1796949331278.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_000110",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_025910",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/478d529e-ba15-4097-a7b2-0f962b9dc55a/market_alley_n_room_0background_025910_hd_1796949405743.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/market_alley_n_scene/market_alley_n_room_0Background_04B110",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/kokiri_home3_scene/kokiri_home3_room_0Background_0020C0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/malon_stable_scene/malon_stable_room_0Background_008A50",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/kakariko_scene/kakariko_room_0Background_0057C0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/hut_scene/hut_room_0Background_003DA0",
+    "status": "ok",
+    "output": "/home/okijohnr/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/5f47892f-74f0-4c0a-9cc7-09c4324b9f73/hut_room_0background_003da0_hd_1796949390108.jpg"
+  },
+  {
+    "rel_path": "scenes/shared/golon_scene/golon_room_0Background_0009D0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/zoora_scene/zoora_room_0Background_0009E0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/drag_scene/drag_room_0Background_006660",
+    "status": "ok",
+    "output": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/drag_scene/drag_room_0Background_006660.png"
+  },
+  {
+    "rel_path": "scenes/shared/alley_shop_scene/alley_shop_room_0Background_001430",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/night_shop_scene/night_shop_room_0Background_003160",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/impa_scene/impa_room_0Background_0017A0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/labo_scene/labo_room_0Background_006EF0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/tent_scene/tent_room_0Background_00DEA0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/kokiri_home4_scene/kokiri_home4_room_0Background_0000F0",
+    "status": "ok",
+    "output": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/kokiri_home4_scene/kokiri_home4_room_0Background_0000F0.png"
+  },
+  {
+    "rel_path": "scenes/shared/kokiri_home5_scene/kokiri_home5_room_0Background_0000E0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/kakariko3_scene/kakariko3_room_0Background_004D80",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/shrine_scene/shrine_room_0Background_02D2F0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/shrine_n_scene/shrine_n_room_0Background_007B10",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/shrine_n_scene/shrine_n_room_0Background_02D310",
+    "status": "ok",
+    "output": "/var/home/okijohnr/Projects/oot-hd-backgrounds/originals_named/scenes/shared/shrine_n_scene/shrine_n_room_0Background_02D310.png"
+  },
+  {
+    "rel_path": "scenes/shared/shrine_r_scene/shrine_r_room_0Background_007AF0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/shrine_r_scene/shrine_r_room_0Background_02D2F0",
+    "status": "failed",
+    "output": null
+  },
+  {
+    "rel_path": "scenes/shared/face_shop_scene/face_shop_room_0Background_008E40",
+    "status": "failed",
+    "output": null
+  }
+]
